@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>晴日吧台 · 情绪风味特调室 | Sunlit Barista 全景灵感升级版</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            oat: { 50: '#FAF7F2', 100: '#F3EDE2', 200: '#E6DDD0', 300: '#D5C7B4', 800: '#3D352E', 900: '#1D1916' },
+            jade: { DEFAULT: '#2F6F5E', light: '#E5F0EC', dark: '#204F42' },
+            menublue: '#0F59A4',
+            menuorange: '#D96B43'
+          },
+          fontFamily: {
+            serif: ['"Noto Serif SC"', 'Georgia', 'serif'],
+            sans: ['"Noto Sans SC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #FAF7F2; color: #1D1916; font-family: 'Noto Sans SC', sans-serif; overflow-x: hidden; }
+    .ambient-glow { transition: background 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+    .atelier-card {
+      background: rgba(255, 253, 249, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(213, 199, 180, 0.75);
+      box-shadow: 0 16px 40px -15px rgba(29, 25, 22, 0.07), 0 2px 6px rgba(29, 25, 22, 0.03);
+    }
+    .bean-poster { background: linear-gradient(155deg, #FBF9F5 0%, #EFE9DF 100%); border: 1px solid rgba(29, 25, 22, 0.1); }
+    .step-item { opacity: 0.3; transform: translateY(5px); transition: all 0.4s ease; }
+    .step-item.active { opacity: 1; transform: translateY(0); }
+    .step-item.done .step-dot { background-color: #2F6F5E; border-color: #2F6F5E; color: #FFF; }
+    @keyframes revealCard { 0% { opacity: 0; transform: translateY(16px); } 100% { opacity: 1; transform: translateY(0); } }
+    .animate-reveal { animation: revealCard 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .journal-scroll::-webkit-scrollbar { height: 5px; }
+    .journal-scroll::-webkit-scrollbar-track { background: #F3EDE2; border-radius: 999px; }
+    .journal-scroll::-webkit-scrollbar-thumb { background: #D5C7B4; border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-jade/15 selection:text-jade-dark">
+
+  <!-- 动态双色环境光晕 -->
+  <div id="ambientBg1" class="ambient-glow fixed -top-28 -left-24 w-[26rem] h-[26rem] md:w-[38rem] md:h-[38rem] rounded-full blur-3xl opacity-35 pointer-events-none z-0"
+       style="background: radial-gradient(circle, #9ED6B8 0%, transparent 70%);"></div>
+  <div id="ambientBg2" class="ambient-glow fixed top-1/4 -right-24 w-[25rem] h-[25rem] md:w-[36rem] md:h-[36rem] rounded-full blur-3xl opacity-35 pointer-events-none z-0"
+       style="background: radial-gradient(circle, #F2C57C 0%, transparent 70%);"></div>
+
+  <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-7 md:py-11">
+
+    <!-- 顶部店招 & BARISTA MENU 按钮 -->
+    <header class="mb-7">
+      <div class="flex items-start justify-between gap-4 pb-5 border-b border-oat-200/80">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-oat-100 border border-oat-200 text-[11px] tracking-widest text-oat-800/85 uppercase mb-2">
+            <span class="w-2 h-2 rounded-full bg-jade inline-block"></span>
+            <span>Sunlit Barista · Panorama Edition</span>
+          </div>
+          <h1 class="font-serif text-2xl sm:text-3xl md:text-[2.15rem] font-bold tracking-tight text-oat-900">
+            晴日吧台 · 情绪风味特调室
+          </h1>
+          <div class="mt-2 flex flex-wrap items-center gap-2 text-xs text-oat-800/75">
+            <span class="px-2.5 py-0.5 rounded-full bg-jade-light text-jade-dark font-semibold">0% 酒精纯享</span>
+            <span>连锁精品爆款灵感 × 四大故事豆蓝标档案 × 斜杠透明配料</span>
+          </div>
+        </div>
+
+        <!-- 右上角 BARISTA MENU 开关 -->
+        <button type="button" id="menuToggleBtn" onclick="toggleMenuDrawer()"
+                class="group flex items-center gap-3 pl-3.5 pr-2 py-2 rounded-2xl bg-white/90 hover:bg-white border border-oat-200 shadow-sm transition-all cursor-pointer shrink-0">
+          <div class="text-right hidden sm:block">
+            <div id="menuToggleText" class="text-xs font-semibold text-oat-900 group-hover:text-jade transition-colors">
+              BARISTA MENU · 灵感菜单
+            </div>
+            <div class="text-[11px] text-oat-800/55">4 款故事豆 · 3 大灵感线</div>
+          </div>
+          <div class="w-11 h-11 bg-jade group-hover:bg-jade-dark text-white flex flex-col items-center justify-center font-bold text-[11px] leading-tight tracking-widest rounded-xl transition-colors">
+            <span>ME</span><span>NU</span>
+          </div>
+        </button>
+      </div>
+
+      <p class="font-serif text-xs sm:text-sm text-oat-800/75 mt-3.5 leading-relaxed">
+        “阳光刚好落在原木吧台上。先在下方选好你想喝<b>连锁爆款特调</b>、<b>60°C 精品手冲/冷萃</b>还是<b>一豆三喝套组</b>，再把今天的小事递给我吧。”
+      </p>
+
+      <!-- 灵感菜单抽屉 -->
+      <div id="menuDrawer" class="hidden mt-4 atelier-card rounded-3xl p-5 border-2 border-jade/20 space-y-5">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-jade text-white text-[10px] font-bold tracking-wider rounded">BARISTA MENU</span>
+            <h2 class="font-serif text-base font-bold text-oat-900">四大故事主题豆 & 三大连锁精品灵感线（0% 酒精）</h2>
+          </div>
+          <button type="button" onclick="toggleMenuDrawer()" class="text-xs px-3 py-1 rounded-lg bg-oat-100 hover:bg-oat-200 text-oat-900 font-medium cursor-pointer">
+            收起菜单 ▲
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="bean-poster rounded-2xl p-3.5">
+            <div class="flex justify-between text-[10px] font-bold mb-1"><span class="text-menublue">COLOMBIA×ETHIOPIA</span><span class="px-1.5 py-0.5 bg-jade text-white rounded">浅烘</span></div>
+            <div class="font-serif font-bold text-sm text-oat-900">🍈 夏日晚风·网纹蜜瓜</div>
+            <div class="text-[11px] text-oat-800/75 mt-1">粉红波旁/卡杜拉｜乳酸酵母厌氧水洗</div>
+            <div class="text-[11px] text-jade-dark font-medium mt-2 pt-1.5 border-t border-oat-300/50">含 60°C 低温锁甜：蜜瓜爆汁、白桃奶油感</div>
+          </div>
+          <div class="bean-poster rounded-2xl p-3.5">
+            <div class="flex justify-between text-[10px] font-bold mb-1"><span class="text-menublue">KOBA ETHIOPIA</span><span class="px-1.5 py-0.5 bg-jade text-white rounded">浅烘</span></div>
+            <div class="font-serif font-bold text-sm text-oat-900">🌼 晴窗白兰·日晒瑰夏</div>
+            <div class="text-[11px] text-oat-800/75 mt-1">瑰夏1931｜高海拔精致日晒</div>
+            <div class="text-[11px] text-jade-dark font-medium mt-2 pt-1.5 border-t border-oat-300/50">白玉兰冷香、佛手柑、水蜜桃乌龙尾韵</div>
+          </div>
+          <div class="bean-poster rounded-2xl p-3.5">
+            <div class="flex justify-between text-[10px] font-bold mb-1"><span class="text-menublue">COLOMBIA×KENYA</span><span class="px-1.5 py-0.5 bg-oat-800 text-white rounded">浅中烘</span></div>
+            <div class="font-serif font-bold text-sm text-oat-900">🎭 午后蒙太奇·戏剧莓果</div>
+            <div class="text-[11px] text-oat-800/75 mt-1">SL28/卡杜拉｜双重厌氧酵素水洗</div>
+            <div class="text-[11px] text-jade-dark font-medium mt-2 pt-1.5 border-t border-oat-300/50">草莓优格、洛神玫瑰、柑橘明亮转折</div>
+          </div>
+          <div class="bean-poster rounded-2xl p-3.5">
+            <div class="flex justify-between text-[10px] font-bold mb-1"><span class="text-menublue">BRAZIL×GUATEMALA</span><span class="px-1.5 py-0.5 bg-oat-900 text-white rounded">中深烘</span></div>
+            <div class="font-serif font-bold text-sm text-oat-900">🪵 旧书店壁炉·琥珀榛果</div>
+            <div class="text-[11px] text-oat-800/75 mt-1">黄波旁｜树上日晒拼高山水洗</div>
+            <div class="text-[11px] text-jade-dark font-medium mt-2 pt-1.5 border-t border-oat-300/50">不酸醇厚派：烤榛子、70%黑巧、太妃糖</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-oat-200 text-xs">
+          <div class="p-3 rounded-xl bg-oat-50 border border-oat-200/80">
+            <b class="text-oat-900">🍃 Manner 清爽茶咖/果美式灵感：</b>
+            <p class="text-[11px] text-oat-800/75 mt-1">桂花龙井冰博克拿铁、清茉莉燕麦拿铁、话梅青柠气泡冷萃、清橙微气泡美式</p>
+          </div>
+          <div class="p-3 rounded-xl bg-oat-50 border border-oat-200/80">
+            <b class="text-oat-900">🥥 M Stand 鲜果特调/创意杯灵感：</b>
+            <p class="text-[11px] text-oat-800/75 mt-1">鲜青椰冰咖、红西柚果粒冰咖、白桃乌龙冷萃、青提茉莉气泡冷萃、海盐曲奇拿铁、竹炭芝士拿铁</p>
+          </div>
+          <div class="p-3 rounded-xl bg-oat-50 border border-oat-200/80">
+            <b class="text-oat-900">☁️ 星巴克臻选绵云/暖心经典灵感：</b>
+            <p class="text-[11px] text-oat-800/75 mt-1">海盐香草绵云冷萃 (Cold Foam)、双份精萃馥芮白 (Flat White)，全系斜杠 `/` 透明配料</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 点单前置交互主控台 -->
+    <section class="atelier-card rounded-3xl p-5 sm:p-7 mb-8 space-y-6">
+
+      <!-- Step 1: 今天想怎么喝？（3选1） -->
+      <div>
+        <div class="flex items-center gap-2 mb-3">
+          <span class="w-5 h-5 rounded-full bg-oat-900 text-white text-[11px] font-bold flex items-center justify-center">1</span>
+          <span class="text-sm font-semibold text-oat-900">今天想怎么喝？</span>
+          <span class="text-xs text-oat-800/55 hidden sm:inline">（点击卡片切换出品形式）</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <button type="button" id="modeBtn_signature" onclick="selectDrinkMode('signature')"
+                  class="text-left rounded-2xl p-4 border-2 transition-all cursor-pointer border-jade bg-jade-light/50 shadow-sm">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="px-2 py-0.5 rounded-full bg-jade text-white text-[10px] font-bold">人气首选 · 零门槛</span>
+              <span id="modeTick_signature" class="w-5 h-5 rounded-full bg-jade text-white flex items-center justify-center text-xs font-bold">✓</span>
+            </div>
+            <div class="font-serif text-base font-bold text-oat-900">✨ 灵感特调 & 连锁爆款单杯</div>
+            <p class="text-xs text-oat-800/75 mt-1 leading-relaxed">鲜青椰冰咖、桂花龙井冰博克、绵云冷萃、馥芮白等 12 款 + 斜杠透明配料表。</p>
+          </button>
+
+          <button type="button" id="modeBtn_pourover" onclick="selectDrinkMode('pourover')"
+                  class="text-left rounded-2xl p-4 border-2 transition-all cursor-pointer border-oat-200 bg-oat-50/70 hover:border-jade/50">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="px-2 py-0.5 rounded-full bg-oat-200 text-oat-800 text-[10px] font-semibold">纯粹风味控</span>
+              <span id="modeTick_pourover" class="w-5 h-5 rounded-full border border-oat-300 text-transparent flex items-center justify-center text-xs font-bold">✓</span>
+            </div>
+            <div class="font-serif text-base font-bold text-oat-900">☕ 精品手冲 & 纯享冷萃</div>
+            <p class="text-xs text-oat-800/75 mt-1 leading-relaxed">60°C 低温锁甜蜜瓜手冲、90°C 日式急冷冰手冲、14h 冷萃、白牡丹茶底冷萃与冰滴。</p>
+          </button>
+
+          <button type="button" id="modeBtn_set" onclick="selectDrinkMode('set')"
+                  class="text-left rounded-2xl p-4 border-2 transition-all cursor-pointer border-oat-200 bg-oat-50/70 hover:border-jade/50">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold">仪式感满格</span>
+              <span id="modeTick_set" class="w-5 h-5 rounded-full border border-oat-300 text-transparent flex items-center justify-center text-xs font-bold">✓</span>
+            </div>
+            <div class="font-serif text-base font-bold text-oat-900">∴ 一豆三喝 All-in-One Set</div>
+            <p class="text-xs text-oat-800/75 mt-1 leading-relaxed">同一支故事豆一次解锁「①原香手冲/冷萃 + ②冰博克/燕麦奶咖 + ③斜杠特调」三连喝。</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: 下午茶甜点路线 & 豆子风味走向 -->
+      <div class="pt-4 border-t border-oat-200/70 space-y-3.5">
+        <div>
+          <div class="flex items-center gap-2 mb-2.5">
+            <span class="w-5 h-5 rounded-full bg-oat-900 text-white text-[11px] font-bold flex items-center justify-center">2</span>
+            <span class="text-sm font-semibold text-oat-900">下午茶甜点路线</span>
+            <span class="text-[11px] text-oat-800/55">（每单自动配齐中式茶点 + 西式甜点/烘焙双搭子）</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-tier="popular" onclick="selectPastryTier('popular')"
+                    class="tier-btn text-xs px-3.5 py-2 rounded-xl border transition-all cursor-pointer bg-jade text-white border-jade font-medium shadow-sm">
+              🍰 大众经典 & 人气烘焙（红丝绒/生巧/榴莲千层/可颂/杨枝甘露等）
+            </button>
+            <button type="button" data-tier="niche" onclick="selectPastryTier('niche')"
+                    class="tier-btn text-xs px-3.5 py-2 rounded-xl border transition-all cursor-pointer bg-oat-50 text-oat-800 border-oat-200 hover:border-jade/60">
+              🌿 小众主理人私藏（蜜瓜塔/达克瓦兹/龙井冻定胜糕等）
+            </button>
+            <button type="button" data-tier="both" onclick="selectPastryTier('both')"
+                    class="tier-btn text-xs px-3.5 py-2 rounded-xl border transition-all cursor-pointer bg-oat-50 text-oat-800 border-oat-200 hover:border-jade/60">
+              ✨ 大众 + 小众都要看
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 pt-1">
+          <span class="text-xs font-semibold text-oat-800/75 mr-1">豆子风味走向（可选）：</span>
+          <button type="button" data-flavor="auto" onclick="selectFlavorPref('auto')"
+                  class="flavor-btn text-xs px-3 py-1.5 rounded-full border transition-all cursor-pointer bg-oat-900 text-white border-oat-900 font-medium">
+            随主理人灵犀调配
+          </button>
+          <button type="button" data-flavor="melon" onclick="selectFlavorPref('melon')"
+                  class="flavor-btn text-xs px-3 py-1.5 rounded-full border transition-all cursor-pointer bg-oat-50 text-oat-800 border-oat-200 hover:border-jade/60">
+            🍈 瓜果爆汁
+          </button>
+          <button type="button" data-flavor="floral" onclick="selectFlavorPref('floral')"
+                  class="flavor-btn text-xs px-3 py-1.5 rounded-full border transition-all cursor-pointer bg-oat-50 text-oat-800 border-oat-200 hover:border-jade/60">
+            🌼 清雅花茶
+          </button>
+          <button type="button" data-flavor="berry" onclick="selectFlavorPref('berry')"
+                  class="flavor-btn text-xs px-3 py-1.5 rounded-full border transition-all cursor-pointer bg-oat-50 text-oat-800 border-oat-200 hover:border-jade/60">
+            🎭 明亮莓果
+          </button>
+          <button type="button" data-flavor="nutty" onclick="selectFlavorPref('nutty')"
+                  class="flavor-btn text-xs px-3 py-1.5 rounded-full border transition-all cursor-pointer bg-oat-50 text-oat-800 border-oat-200 hover:border-jade/60">
+            🪵 温暖坚果(不酸)
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 3: 情绪输入 & 4张一键试玩便签 -->
+      <div class="pt-4 border-t border-oat-200/70">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-oat-900 text-white text-[11px] font-bold flex items-center justify-center">3</span>
+            <span class="text-sm font-semibold text-oat-900">随便聊聊今天的一件小事或此刻状态</span>
+          </div>
+          <span id="selectionSummaryBadge" class="text-[11px] text-jade-dark font-medium bg-jade-light px-3 py-0.5 rounded-full">
+            已选：灵感特调&爆款单杯 · 大众经典&人气烘焙
+          </span>
+        </div>
+
+        <div class="relative">
+          <textarea id="moodInput" rows="3" maxlength="350"
+                    placeholder="随便写下一件今天的小事（哪怕再风马牛不相及）、一个画面或心情……&#10;例如：“洗好的白卫衣晒了一下午太阳”、“开会走神被老板点名好尴尬”"
+                    class="w-full rounded-2xl bg-oat-50/95 border border-oat-200 focus:border-jade focus:ring-2 focus:ring-jade/15 p-4 text-sm sm:text-base text-oat-900 placeholder:text-oat-800/40 resize-none outline-none transition-all leading-relaxed"></textarea>
+          <div id="charCount" class="absolute bottom-3 right-3.5 text-[11px] text-oat-800/40 pointer-events-none">0 / 350</div>
+        </div>
+
+        <!-- 4张一键试玩便签 -->
+        <div class="mt-3">
+          <div class="text-xs text-oat-800/60 mb-2">✦ 或者点击一张熟客便签秒速体验（将按你上方选定的喝法与甜点路线出品）：</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button type="button" onclick="triggerQuickNote('早八困得睁不开眼，不想喝太苦的中药水')"
+                    class="text-left text-xs sm:text-[13px] px-3.5 py-2.5 rounded-xl bg-oat-100/85 hover:bg-oat-200/80 border border-oat-200 text-oat-900 transition-all cursor-pointer flex items-center gap-2">
+              <span>😪</span><span class="truncate">早八困得睁不开眼，不想喝太苦的中药水</span>
+            </button>
+            <button type="button" onclick="triggerQuickNote('煮泡面发现忘买火腿肠，想吃点甜的哄自己')"
+                    class="text-left text-xs sm:text-[13px] px-3.5 py-2.5 rounded-xl bg-oat-100/85 hover:bg-oat-200/80 border border-oat-200 text-oat-900 transition-all cursor-pointer flex items-center gap-2">
+              <span>🍜</span><span class="truncate">煮泡面发现忘买火腿肠，想吃点甜的哄自己</span>
+            </button>
+            <button type="button" onclick="triggerQuickNote('闷热流汗，想一口气灌大半杯清爽冰透的')"
+                    class="text-left text-xs sm:text-[13px] px-3.5 py-2.5 rounded-xl bg-oat-100/85 hover:bg-oat-200/80 border border-oat-200 text-oat-900 transition-all cursor-pointer flex items-center gap-2">
+              <span>🏃</span><span class="truncate">闷热流汗，想一口气灌大半杯清爽冰透的</span>
+            </button>
+            <button type="button" onclick="triggerQuickNote('阴天窝在椅子里，想被温暖绵密的东西抱一下')"
+                    class="text-left text-xs sm:text-[13px] px-3.5 py-2.5 rounded-xl bg-oat-100/85 hover:bg-oat-200/80 border border-oat-200 text-oat-900 transition-all cursor-pointer flex items-center gap-2">
+              <span>🌧️</span><span class="truncate">阴天窝在椅子里，想被温暖绵密的东西抱一下</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 提交栏 -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-4 border-t border-oat-200/60">
+        <p id="validationMsg" class="text-xs text-amber-700 hidden font-medium">
+          ⚠️ 请先在输入框写下一句今天的小事，或直接点击上方熟客便签体验～
+        </p>
+        <div id="defaultHint" class="text-xs text-oat-800/50 hidden sm:block">
+          本地灵犀引擎零延迟驱动 · 0% 酒精 · 中西甜点烘焙 & 双声道歌单
+        </div>
+
+        <button id="brewBtn" type="button" onclick="startBrew(false)"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-jade hover:bg-jade-dark active:scale-[0.99] text-white font-semibold text-sm sm:text-base shadow-md shadow-jade/20 transition-all cursor-pointer disabled:opacity-50 ml-auto">
+          <span>☕</span>
+          <span id="brewBtnText">开始吧台灵感特调</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 1.8 秒三步萃取仪式感动画区 -->
+    <section id="ritualSection" class="hidden atelier-card rounded-3xl p-6 sm:p-7 mb-8">
+      <div class="flex items-center justify-between mb-4">
+        <span class="font-serif text-base sm:text-lg font-semibold text-oat-900">✦ 主理人正在为你调配今日处方...</span>
+        <span id="ritualBadge" class="text-xs px-2.5 py-1 rounded-full bg-jade-light text-jade-dark font-medium">准备中</span>
+      </div>
+      <div class="space-y-3">
+        <div id="step1" class="step-item flex items-center gap-3 p-3 rounded-2xl bg-oat-50 border border-oat-200/60">
+          <div class="step-dot w-6 h-6 rounded-full border border-jade/50 flex items-center justify-center text-xs font-bold text-jade shrink-0">1</div>
+          <div class="text-sm text-oat-900 font-serif">✦ 正在微距捕捉日常切片的情绪温度与双色光影...</div>
+        </div>
+        <div id="step2" class="step-item flex items-center gap-3 p-3 rounded-2xl bg-oat-50 border border-oat-200/60">
+          <div class="step-dot w-6 h-6 rounded-full border border-jade/50 flex items-center justify-center text-xs font-bold text-jade shrink-0">2</div>
+          <div id="ritualStep2Text" class="text-sm text-oat-900 font-serif">✦ 正在核对故事豆档案、斜杠配料与中西烘焙茶点...</div>
+        </div>
+        <div id="step3" class="step-item flex items-center gap-3 p-3 rounded-2xl bg-oat-50 border border-oat-200/60">
+          <div class="step-dot w-6 h-6 rounded-full border border-jade/50 flex items-center justify-center text-xs font-bold text-jade shrink-0">3</div>
+          <div class="text-sm text-oat-900 font-serif">✦ 正在校准【西洋乐】与【中国现代流行】双声道频率...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 最终弹出的四维「特调处方卡」 -->
+    <article id="resultCard" class="hidden atelier-card rounded-3xl overflow-hidden mb-10">
+      <!-- 顶栏双色渐变横幅 -->
+      <div id="cardTopBanner" class="min-h-[10rem] sm:min-h-[11rem] relative p-6 sm:p-7 flex flex-col justify-between transition-all duration-700"
+           style="background: linear-gradient(135deg, #9ED6B8 0%, #F2C57C 100%);">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-black/15 to-transparent pointer-events-none"></div>
+        <div class="relative z-10 flex flex-wrap items-center justify-between gap-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 text-[11px] font-semibold text-oat-900 shadow-sm">
+            <span class="px-1.5 py-0.5 bg-jade text-white rounded text-[10px]">晴日吧台</span>
+            <span id="cardHeaderModeBadge">灵感特调处方单</span>
+          </div>
+          <div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/35 text-white text-xs font-mono">
+            <span id="hexDot1" class="w-3 h-3 rounded-full border border-white inline-block"></span>
+            <span id="hexText1">#9ED6B8</span>
+            <span class="opacity-65">×</span>
+            <span id="hexDot2" class="w-3 h-3 rounded-full border border-white inline-block"></span>
+            <span id="hexText2">#F2C57C</span>
+          </div>
+        </div>
+        <div class="relative z-10 mt-4">
+          <div class="text-white/85 text-xs mb-0.5 tracking-widest uppercase">01 · 微距心情色卡 · Micro-Mood Palette</div>
+          <h2 id="paletteName" class="font-serif text-xl sm:text-2xl font-bold text-white drop-shadow-sm leading-snug"></h2>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-7 space-y-6">
+        <!-- 01 主理人灵犀接话 -->
+        <div class="bg-oat-50 rounded-2xl p-4 sm:p-5 border border-oat-200/80">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-oat-200/60">
+            <div id="userStoryEcho" class="text-xs text-oat-800/65 italic line-clamp-1"></div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span id="tagTemp" class="text-xs px-2.5 py-0.5 rounded-full bg-white border border-oat-200 text-oat-900 font-medium"></span>
+              <span id="tagTexture" class="text-xs px-2.5 py-0.5 rounded-full bg-white border border-oat-200 text-oat-900 font-medium"></span>
+              <span id="tagSweet" class="text-xs px-2.5 py-0.5 rounded-full bg-jade-light text-jade-dark font-medium"></span>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-xl bg-jade text-white flex items-center justify-center shrink-0 font-serif font-bold text-xs mt-0.5">主理</div>
+            <div>
+              <div class="text-xs text-jade font-semibold mb-0.5">吧台主理人接话</div>
+              <p id="baristaReply" class="font-serif text-sm sm:text-[15px] text-oat-900 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 02 咖啡处方（单杯视图 / 一豆三喝三联视图） -->
+        <div class="rounded-2xl border-2 border-jade/15 bg-white/90 p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="text-xs uppercase tracking-widest text-jade-dark font-bold">02 · Coffee Prescription · 主理人咖啡出品</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span id="inspirationBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-950 font-semibold"></span>
+              <span id="brewCategoryBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-jade text-white font-semibold"></span>
+            </div>
+          </div>
+
+          <div class="mb-3.5">
+            <div class="text-xs font-bold text-menublue mb-0.5">基底故事主题豆：<span id="beanThemeTitle"></span></div>
+            <h3 id="coffeeDrinkTitle" class="font-serif text-xl sm:text-2xl font-bold text-oat-900"></h3>
+          </div>
+
+          <!-- 蓝标档案栏 -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3 rounded-xl bg-oat-100/80 border border-oat-200/80 mb-4 text-xs">
+            <div><div class="text-[10px] font-bold text-menublue">产地 ORIGIN</div><div id="beanOriginInfo" class="font-medium text-oat-900 mt-0.5"></div></div>
+            <div class="sm:border-x sm:border-oat-300/60 sm:px-3"><div class="text-[10px] font-bold text-menublue">豆种 VARIETY</div><div id="beanVarietyInfo" class="font-medium text-oat-900 mt-0.5"></div></div>
+            <div><div class="text-[10px] font-bold text-menublue">处理法 & 烘焙 PROCESS</div><div id="beanProcessInfo" class="font-medium text-oat-900 mt-0.5"></div></div>
+          </div>
+
+          <!-- 单杯视图 -->
+          <div id="singleDrinkView" class="space-y-3.5 mb-4">
+            <div class="p-3.5 rounded-xl bg-jade-light/65 border border-jade/25">
+              <div class="flex items-center justify-between mb-1">
+                <span id="specLabelTitle" class="text-[11px] font-bold text-jade-dark uppercase tracking-wider">✦ 斜杠透明配料表</span>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-white text-jade-dark font-semibold">0% 酒精</span>
+              </div>
+              <div id="slashSpecContent" class="font-serif text-sm sm:text-[15px] font-semibold text-oat-900 leading-relaxed"></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div class="p-3 rounded-xl bg-oat-50 border border-oat-200/70"><div class="text-[11px] text-oat-800/55 mb-0.5">前调 · Top</div><div id="noteTop" class="font-serif text-xs sm:text-sm font-semibold text-oat-900"></div></div>
+              <div class="p-3 rounded-xl bg-oat-50 border border-oat-200/70"><div class="text-[11px] text-oat-800/55 mb-0.5">中调 · Heart</div><div id="noteMid" class="font-serif text-xs sm:text-sm font-semibold text-oat-900"></div></div>
+              <div class="p-3 rounded-xl bg-oat-50 border border-oat-200/70"><div class="text-[11px] text-oat-800/55 mb-0.5">尾韵 · Finish</div><div id="noteFinish" class="font-serif text-xs sm:text-sm font-semibold text-oat-900"></div></div>
+            </div>
+          </div>
+
+          <!-- 一豆三喝三联视图 -->
+          <div id="setThreeDrinksView" class="hidden space-y-3.5 mb-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div class="rounded-2xl p-3.5 bg-oat-50 border border-oat-200 flex flex-col justify-between">
+                <div>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-oat-900 text-white">第一杯 · 原香起调</span>
+                  <h4 id="setCup1Title" class="font-serif text-sm sm:text-base font-bold text-oat-900 mt-2 mb-1"></h4>
+                  <p id="setCup1Flavor" class="text-xs text-oat-800/85 leading-relaxed mb-2.5"></p>
+                </div>
+                <div id="setCup1Spec" class="text-[11px] px-2.5 py-1.5 rounded-lg bg-white border border-oat-200 text-jade-dark font-medium"></div>
+              </div>
+              <div class="rounded-2xl p-3.5 bg-oat-50 border border-oat-200 flex flex-col justify-between">
+                <div>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-jade text-white">第二杯 · 乳香承转</span>
+                  <h4 id="setCup2Title" class="font-serif text-sm sm:text-base font-bold text-oat-900 mt-2 mb-1"></h4>
+                  <p id="setCup2Flavor" class="text-xs text-oat-800/85 leading-relaxed mb-2.5"></p>
+                </div>
+                <div id="setCup2Spec" class="text-[11px] px-2.5 py-1.5 rounded-lg bg-white border border-oat-200 text-jade-dark font-medium"></div>
+              </div>
+              <div class="rounded-2xl p-3.5 bg-amber-50/60 border border-menuorange/35 flex flex-col justify-between">
+                <div>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-menuorange text-white">第三杯 · 斜杠特调</span>
+                  <h4 id="setCup3Title" class="font-serif text-sm sm:text-base font-bold text-oat-900 mt-2 mb-1"></h4>
+                  <p id="setCup3Flavor" class="text-xs text-oat-800/85 leading-relaxed mb-2.5"></p>
+                </div>
+                <div id="setCup3Spec" class="text-[11px] px-2.5 py-1.5 rounded-lg bg-white border border-menuorange/25 text-oat-900 font-medium"></div>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-jade-light/65 border border-jade/25 text-xs sm:text-sm">
+              <b class="text-jade-dark">✦ 主理人品饮顺序建议：</b><span id="setOrderAdvice" class="text-oat-900"></span>
+            </div>
+          </div>
+
+          <div class="text-xs sm:text-sm text-oat-800/85 bg-oat-50 px-3.5 py-2.5 rounded-xl">
+            <b class="text-oat-900">🌡️ 吧台出品贴士：</b><span id="baristaBrewTip"></span>
+          </div>
+        </div>
+
+        <!-- 03 中西下午茶点 & 烘焙配对 -->
+        <div class="rounded-2xl border border-oat-200 bg-white/85 p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-4">
+            <span class="text-xs uppercase tracking-widest text-amber-800 font-bold">03 · Pastries & Bakery · 中西甜点与烘焙搭子</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <div id="dualTierSwitcher" class="hidden p-1 rounded-xl bg-jade-light border border-jade/20">
+                <button type="button" id="cardTierBtn_popular" onclick="switchActiveCardTier('popular')"
+                        class="text-xs px-2.5 py-1 rounded-lg font-semibold cursor-pointer bg-jade text-white">🍰 大众经典</button>
+                <button type="button" id="cardTierBtn_niche" onclick="switchActiveCardTier('niche')"
+                        class="text-xs px-2.5 py-1 rounded-lg font-medium cursor-pointer text-jade-dark">🌿 小众私藏</button>
+              </div>
+              <div class="inline-flex p-1 rounded-xl bg-oat-100 border border-oat-200">
+                <button type="button" id="pastryBtn_both" onclick="switchPastryView('both')" class="text-xs px-2.5 py-1 rounded-lg font-medium cursor-pointer bg-white text-oat-900 shadow-sm">中西同看</button>
+                <button type="button" id="pastryBtn_cn" onclick="switchPastryView('cn')" class="text-xs px-2.5 py-1 rounded-lg font-medium cursor-pointer text-oat-800/70">🍵 只看中式</button>
+                <button type="button" id="pastryBtn_west" onclick="switchPastryView('west')" class="text-xs px-2.5 py-1 rounded-lg font-medium cursor-pointer text-oat-800/70">🥐 只看西式</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="pastryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div id="pastryCardCN" class="rounded-2xl p-4 bg-oat-50 border border-oat-200">
+              <div class="flex flex-wrap items-center justify-between gap-1 mb-2">
+                <span class="text-xs font-semibold text-jade-dark px-2.5 py-0.5 rounded-full bg-jade-light">🍵 中式茶点</span>
+                <div class="flex items-center gap-1">
+                  <span id="cnTierBadge" class="text-[11px] px-2 py-0.5 rounded-full font-semibold"></span>
+                  <span id="cnPastryTexture" class="text-[11px] px-2 py-0.5 rounded-full bg-white border border-oat-200 text-oat-800"></span>
+                </div>
+              </div>
+              <h4 id="cnPastryName" class="font-serif text-base sm:text-lg font-bold text-oat-900 mb-1.5"></h4>
+              <p id="cnPastryReason" class="text-xs sm:text-sm text-oat-800/80 leading-relaxed"></p>
+            </div>
+
+            <div id="pastryCardWest" class="rounded-2xl p-4 bg-amber-50/45 border border-amber-200/80">
+              <div class="flex flex-wrap items-center justify-between gap-1 mb-2">
+                <span class="text-xs font-semibold text-amber-900 px-2.5 py-0.5 rounded-full bg-amber-100">🥐 西式甜点 / 烘焙</span>
+                <div class="flex items-center gap-1">
+                  <span id="westTierBadge" class="text-[11px] px-2 py-0.5 rounded-full font-semibold"></span>
+                  <span id="westPastryTexture" class="text-[11px] px-2 py-0.5 rounded-full bg-white border border-amber-200 text-amber-900"></span>
+                </div>
+              </div>
+              <h4 id="westPastryName" class="font-serif text-base sm:text-lg font-bold text-oat-900 mb-1.5"></h4>
+              <p id="westPastryReason" class="text-xs sm:text-sm text-oat-800/80 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 04 西洋乐 × 中国现代流行双版旋律 -->
+        <div class="rounded-2xl border border-oat-200 bg-white/85 p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-4">
+            <span class="text-xs uppercase tracking-widest text-sky-800 font-bold">04 · Dual Acoustic · 西洋乐 × 中国现代流行双歌单</span>
+            <div class="inline-flex p-1 rounded-xl bg-oat-100 border border-oat-200 self-start sm:self-auto">
+              <button type="button" id="musicBtn_both" onclick="switchMusicView('both')" class="text-xs px-2.5 py-1 rounded-lg font-medium cursor-pointer bg-white text-oat-900 shadow-sm">✨ 双版同屏</button>
+              <button type="button" id="musicBtn_west" onclick="switchMusicView('west')" class="text-xs px-2.5 py-1 rounded-lg font-medium cursor-pointer text-oat-800/70">🎻 西洋乐版</button>
+              <button type="button" id="musicBtn_cpop" onclick="switchMusicView('cpop')" class="text-xs px-2.5 py-1 rounded-lg font-medium cursor-pointer text-oat-800/70">🎧 中国现代流行</button>
+            </div>
+          </div>
+
+          <div id="musicGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div id="musicCardWest" class="rounded-2xl p-4 bg-sky-50/50 border border-sky-200/75 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-1 mb-2">
+                  <span class="text-xs font-semibold text-sky-900 px-2.5 py-0.5 rounded-full bg-sky-100">🎻 西洋乐版</span>
+                  <span id="westMusicGenre" class="text-[11px] px-2 py-0.5 rounded-full bg-white border border-sky-200 text-sky-900"></span>
+                </div>
+                <h4 id="westMusicTitle" class="font-serif text-base sm:text-lg font-bold text-oat-900 mb-0.5"></h4>
+                <p id="westMusicArtist" class="text-xs text-oat-800/65 mb-3"></p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/90 border border-sky-200/50 text-xs text-oat-800/85">
+                <b class="text-oat-900">🎧 最佳聆听小动作：</b><span id="westMusicAction"></span>
+              </div>
+            </div>
+
+            <div id="musicCardCpop" class="rounded-2xl p-4 bg-rose-50/45 border border-rose-200/75 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-1 mb-2">
+                  <span class="text-xs font-semibold text-rose-900 px-2.5 py-0.5 rounded-full bg-rose-100">🎧 中国现代流行版</span>
+                  <span id="cpopMusicGenre" class="text-[11px] px-2 py-0.5 rounded-full bg-white border border-rose-200 text-rose-900"></span>
+                </div>
+                <h4 id="cpopMusicTitle" class="font-serif text-base sm:text-lg font-bold text-oat-900 mb-0.5"></h4>
+                <p id="cpopMusicArtist" class="text-xs text-oat-800/65 mb-3"></p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/90 border border-rose-200/50 text-xs text-oat-800/85">
+                <b class="text-oat-900">🎵 最佳聆听小动作：</b><span id="cpopMusicAction"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 底部操作栏 -->
+        <div class="pt-4 border-t border-oat-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="rebrewBtn" type="button" onclick="startBrew(true)"
+                    class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl border border-jade/50 text-jade hover:bg-jade-light/60 text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+              ↻ <span id="rebrewBtnText">换个思路再调一杯</span>
+            </button>
+            <button type="button" onclick="copyShareCardText()"
+                    class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl border border-oat-300 text-oat-900 hover:bg-oat-100 text-xs sm:text-sm font-medium transition-all cursor-pointer">
+              📋 <span id="copyShareBtnText">一键复制今日特调文案（发微信）</span>
+            </button>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span id="savedToast" class="text-xs text-jade font-semibold opacity-0 transition-opacity">✓ 已存入下方手账</span>
+            <button type="button" onclick="saveCurrentToJournal()"
+                    class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl bg-oat-900 hover:bg-oat-800 text-white text-xs sm:text-sm font-medium transition-all cursor-pointer">
+              🔖 收入今日吧台手账
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 底部横向吧台手账归档 -->
+    <section id="journalSection" class="hidden mb-10">
+      <div class="flex items-center justify-between mb-3 px-1">
+        <h3 class="font-serif text-base sm:text-lg font-bold text-oat-900">📖 今日吧台手账 · 色卡归档</h3>
+        <span id="journalCount" class="text-xs text-oat-800/55">点击小色卡可回看完整处方</span>
+      </div>
+      <div id="journalList" class="journal-scroll flex gap-3 overflow-x-auto pb-3 pt-1"></div>
+    </section>
+
+    <footer class="text-center text-xs text-oat-800/50 py-4 border-t border-oat-200/60">
+      晴日吧台 Sunlit Barista · 全景灵感升级版 ｜ 国民精品灵感 × 四大庄园故事豆 · 0% 酒精纯粹咖啡下午茶
+    </footer>
+  </div>
+
+  <script>
+    // ==================== 全局交互状态 ====================
+    let selectedDrinkMode = 'signature'; // 'signature' | 'pourover' | 'set'
+    let selectedPastryTier = 'popular';  // 'popular' | 'niche' | 'both'
+    let activeCardTier = 'popular';
+    let selectedFlavorPref = 'auto';     // 'auto' | 'melon' | 'floral' | 'berry' | 'nutty'
+
+    let currentPrescription = null;
+    let currentInputText = '';
+    let rebrewOffset = 0;
+    let journalArchive = [];
+    let isBrewing = false;
+
+    // ==================== 1. 四大故事主题豆蓝标档案 ====================
+    const STORY_BEANS = {
+      melon: { themeTitle: '《夏日晚风·网纹蜜瓜》浅烘 LIGHT', origin: '哥伦比亚 × 埃塞俄比亚', variety: '粉红波旁 / 卡杜拉', process: '乳酸酵母厌氧水洗 · 浅烘' },
+      floral: { themeTitle: '《晴窗白兰·日晒瑰夏》浅烘 LIGHT', origin: '埃塞俄比亚 科巴站', variety: '瑰夏1931 (Geisha)', process: '高海拔精致日晒 · 浅烘' },
+      berry: { themeTitle: '《午后蒙太奇·戏剧莓果》浅中烘', origin: '哥伦比亚 × 肯尼亚', variety: 'SL28 / 卡杜拉', process: '双重厌氧酵素水洗 · 浅中烘' },
+      nutty: { themeTitle: '《旧书店壁炉·琥珀榛果》中深烘', origin: '巴西 喜拉多 × 危地马拉', variety: '黄波旁 (Yellow Bourbon)', process: '树上日晒拼水洗 · 中深烘(不酸)' }
+    };
+
+    // ==================== 2. 12款「灵感特调 & 连锁爆款单杯」 ====================
+    const SIGNATURE_DRINKS = [
+      { id: 's1', beanKey: 'floral', badge: 'Manner 清爽茶咖灵感', cat: '茶咖冰博克拿铁', title: '「秋庭桂雨」桂花龙井冰博克拿铁', spec: '日晒瑰夏双份精萃浓缩 / 明前钱塘龙井冷泡茶底 / 无水提纯冰博克牛乳 / 金桂花露', top: '清雅金桂冷香、龙井嫩豆香', mid: '冰博克芝士般咸甜丝滑乳香', fin: '瑰夏柑橘花香与绿茶悠长回甘', tip: '用提纯冰博克替代普通牛奶，既有龙井茶汤的清逸，又有冰淇淋化开般的醇厚挂杯感，提神零苦涩。' },
+      { id: 's2', beanKey: 'floral', badge: 'Manner 植物基茶咖灵感', cat: '清润燕麦拿铁(冰/热)', title: '「晴窗白茉莉」三窨茉莉燕麦拿铁', spec: '日晒瑰夏浓缩 / 福州三窨茉莉银针茶汤 / 咖啡师酶解燕麦奶 / 微量椴树蜜', top: '带露茉莉白花芬芳、燕麦谷物香', mid: '水蜜桃果香与丝滑燕麦乳温柔交融', fin: '清爽绿茶尾韵，喝完口腔干干净净', tip: '酶解燕麦奶自带天然谷物甜感，把茉莉花茶与日晒瑰夏的白花香衬托得格外轻盈。' },
+      { id: 's3', beanKey: 'berry', badge: 'Manner 果香冷萃灵感', cat: '醒神气泡果咖', title: '「半夏海风」话梅青柠气泡冷萃', spec: '戏剧莓果厌氧冷萃 / 手捣香水青柠汁 / 潮州老话梅浸液 / 强气泡苏打水', top: '香水青柠皮油激爽清香、绵密气泡', mid: '陈年话梅微妙咸甘引爆血橙莓果酸甜', fin: '满口生津回甘，闷热与困意一扫而空', tip: '杯口轻擦一圈青柠皮油，咸甜酸爽的老话梅与厌氧冷萃堪称午后回魂绝配！' },
+      { id: 's4', beanKey: 'floral', badge: 'Manner 清橙美式灵感', cat: '阳光果香冰美式', title: '「日光倾城」鲜榨清橙微气泡美式', spec: '日晒瑰夏双份浓缩 / 100%鲜榨赣南甜橙汁 / 佛手柑露 / 微气泡冰水 / 鲜橙片', top: '鲜橙皮油阳光香气与佛手柑重叠', mid: '饱满鲜橙甜感托起浅烘浓缩，酸甜平衡', fin: '柑橘红茶般清亮回甘，像咬了一口冰甜橙', tip: '日晒瑰夏自带柑橘调性，兑入鲜榨橙汁毫无违和感，清爽得像清晨第一缕阳光。' },
+      { id: 's5', beanKey: 'nutty', badge: 'M Stand 鲜果冰咖灵感', cat: '0奶0糖鲜果冰咖', title: '「海风树影」整颗鲜青椰水油脂冰咖', spec: '泰国鲜开青椰水 / 琥珀榛果中深烘双份浓缩油脂 / 鲜脆椰皇肉 / 手凿老冰', top: '清冽甘甜鲜青椰水、丰厚金棕油脂香', mid: '烤榛子与黑巧被椰水柔化成清甜可可椰香', fin: '水润电解质回甘，清爽提神零苦味', tip: '滚烫浓缩缓缓冲在冰镇鲜椰水表面保留金棕油脂层，不加一滴糖浆就能把早八困意温柔哄走！' },
+      { id: 's6', beanKey: 'berry', badge: 'M Stand 高颜值果咖灵感', cat: '鲜果粒冰美式', title: '「绯色日落」红西柚果粒冰咖', spec: '戏剧莓果浅中烘浓缩 / 鲜榨南非红西柚汁 / 饱满红西柚果肉粒 / 接骨木花蜜', top: '红西柚清爽柑橘微苦与爆汁果粒', mid: '接骨木花蜜柔化酸度，融合洛神莓果香', fin: '干净利落的果汁茶感尾韵，越喝越开胃', tip: '杯底铺满鲜剥红西柚果粒，顶层注入浓缩形成绯红琥珀分层，好拍更好喝。' },
+      { id: 's7', beanKey: 'melon', badge: 'M Stand 果茶冷萃灵感', cat: '鲜果乌龙冷萃', title: '「半熟蜜桃风」白桃乌龙冷萃', spec: '网纹蜜瓜豆冷萃 / 鲜榨水蜜桃原汁 / 蜜兰香凤凰单丛冷泡茶 / 鲜白桃丁', top: '阳山水蜜桃与网纹蜜瓜双倍清甜果香', mid: '凤凰单丛高山乌龙茶韵稳稳收住甜度', fin: '持久蜜桃乌龙回甘，怕苦星人闭眼冲', tip: '蜜瓜豆冷萃与水蜜桃原汁简直天生一对，单丛乌龙茶底更添高级东方茶香。' },
+      { id: 's8', beanKey: 'melon', badge: 'M Stand × 来杯斜杠灵感', cat: '鲜果茶感气泡冷萃', title: '「翡翠晴空」青提茉莉气泡冷萃', spec: '网纹蜜瓜厌氧冷萃 / 手捣阳光玫瑰青提果肉 / 冷泡茉莉绿茶 / 日本白柚汁 / 微气泡水', top: '脆甜阳光玫瑰青提与蜜瓜爆汁清香', mid: '日本白柚汁点亮酸甜骨架，茉莉铺陈底色', fin: '细密微气泡托起花果清甜，清爽透顶', tip: '每一口都能吸到脆嫩青提果肉与蜜瓜冷萃的甜润香气。' },
+      { id: 's9', beanKey: 'nutty', badge: 'M Stand 曲奇创意杯灵感', cat: '甜品级燕麦拿铁', title: '「脆边午休」海盐太妃曲奇拿铁', spec: '琥珀榛果浓缩 / 手熬海盐太妃酱 / 咖啡师燕麦奶 / 比利时黄油脆曲奇碎挂壁', top: '杯口一圈咔嚓酥脆的黄油曲奇碎与海盐香', mid: '丝滑太妃燕麦拿铁裹着烤榛子与可可香', fin: '能喝又能嚼的碳水幸福感，一秒治愈', tip: '顺着粘满脆曲奇碎的杯沿大口抿下，咸甜酥香与浓郁拿铁在嘴里同时化开！' },
+      { id: 's10', beanKey: 'nutty', badge: 'M Stand 暗黑极简灵感', cat: '咸芝士奶盖冰拿铁', title: '「云层背面」竹炭芝士奶盖拿铁', spec: '琥珀榛果浓缩 / 冰镇鲜牛乳 / 食用竹炭法芙娜黑巧马斯卡彭咸芝士奶盖', top: '水墨大理石挂壁视觉，微咸黑巧芝士奶盖', mid: '摇匀后榛果浓缩与芝士牛乳化身液体芝士蛋糕', fin: '微苦黑巧回甘锁住甜度，醇厚不腻', tip: '外表冷酷极简的水墨分层，内里却是温柔到骨子里的海盐黑巧芝士香。' },
+      { id: 's11', beanKey: 'melon', badge: '星巴克臻选 Reserve 灵感', cat: '绵云冷萃 Cold Foam', title: '「云端海盐香草」绵云冷萃 Cold Foam', spec: '网纹蜜瓜豆14h慢速冷萃 / 马达加斯加香草籽冷打绵云奶沫 / 马尔顿海盐晶', top: '双唇先穿过2cm厚、微咸丝滑的香草冷奶云', mid: '底下清冽爆汁的网纹蜜瓜冷萃原液破云而出', fin: '咸甜奶油与清透果香交织的高级反差回甘', tip: '千万别插吸管搅拌！直接端杯45度大口喝，让冰凉绵云奶沫与清冽冷萃在口中自然碰撞。' },
+      { id: 's12', beanKey: 'nutty', badge: '星巴克经典澳白灵感', cat: '精萃热奶咖 Flat White', title: '「琥珀绒毯」双份精萃馥芮白 Flat White', spec: '琥珀榛果中深烘双份 Ristretto 精萃前段 / 58°C 天鹅绒微奶泡鲜牛乳（黄金小杯）', top: '浓郁现烤榛子酱、焦糖与牛奶巧克力香', mid: '只截取浓缩前段最甜润精华，零焦苦零果酸', fin: '太妃糖与黄油饼干般余温，像被毛毯温柔抱住', tip: 'Double Ristretto 搭配薄如丝绸的58°C甜感奶泡，阴雨天捧在手心暖到心底。' }
+    ];
+
+    // ==================== 3. 8款「精品手冲 & 纯享冷萃」 ====================
+    const POUROVER_DRINKS = [
+      { id: 'p1', beanKey: 'melon', badge: '主理人 60°C 锁甜私藏', cat: '极低温手冲 Pour-over', title: '《夏日晚风·网纹蜜瓜》60°C 极低温锁甜手冲', spec: '水温 60°C 极低温锁甜 ｜ 粉水比 1:14 ｜ 细砂糖研磨 ｜ 锥形滤杯三段慢注 (2分15秒)', top: '一刀切开熟透网纹蜜瓜的爆汁清甜', mid: '粉红波旁清脆白桃、接骨木花与甘蔗汁感', fin: '0苦涩、如冰糖蜜瓜露般绵长奶油甜韵', tip: '大胆采用60°C温水慢萃！彻底绕开高温苦涩物质，把厌氧豆里的游离果糖100%锁进杯中。' },
+      { id: 'p2', beanKey: 'floral', badge: '日式急冷锁香工艺', cat: '冰手冲 Iced Pour-over', title: '《晴窗白兰·日晒瑰夏》90°C 日式急冷冰手冲', spec: '水温 90°C 热萃直落壶底老冰 ｜ 粉水冰比 1:10:5 ｜ 中细研磨 ｜ 瞬间急冷锁香', top: '冰凉迸发的白玉兰冷香、佛手柑与红樱桃', mid: '多汁水蜜桃与橙花香被0°C老冰牢牢锁住', fin: '冰镇高山蜜桃乌龙般的澄澈回甘', tip: '下壶铺满手凿老冰，90°C热水萃出高扬花香的下一秒瞬间急冷，香气比冷萃更立体张扬！' },
+      { id: 'p3', beanKey: 'berry', badge: '画廊高温激香工艺', cat: '精品热手冲 Pour-over', title: '《午后蒙太奇·戏剧莓果》92°C 高温激香花果手冲', spec: '水温 92°C 恒温细水流 ｜ 粉水比 1:15.5 ｜ 中度研磨 ｜ V60 滤杯高甜闷蒸', top: '厌氧酵素草莓软糖、洛神花与清亮血橙香', mid: '肯尼亚SL28黑加仑与水蜜桃般饱满多汁酸甜', fin: '水洗卡杜拉收束出干净利落的红茶回甘', tip: '从热喝到微温，莓果与柑橘果汁感会像电影蒙太奇一样层层变幻，一杯喝出三种表情。' },
+      { id: 'p4', beanKey: 'nutty', badge: '老派书房法兰绒工艺', cat: '中深烘手冲(0果酸)', title: '《旧书店壁炉·琥珀榛果》88°C 法兰绒醇厚手冲', spec: '水温 88°C 柔和中温 ｜ 粉水比 1:14 ｜ 中粗研磨 ｜ 法兰绒滤布保留丰润油脂', top: '温暖烘烤榛子、焦糖布丁与黄油面包香', mid: '丝滑70%黑巧与枫糖浆般圆润醇厚体感(零酸感)', fin: '喉间留下甘甜太妃糖与烤杏仁余温', tip: '专为不爱喝酸的时刻定制！法兰绒滤布留住了柔滑咖啡油脂，顺口得像热巧克力茶汤。' },
+      { id: 'p5', beanKey: 'melon', badge: '14h 低温慢浸工艺', cat: '纯享冷萃 Cold Brew', title: '《夏日晚风·网纹蜜瓜》14h 慢速纯享冷萃', spec: '4°C 冰水冷藏浸渍 14 小时 ｜ 粉水比 1:12 ｜ 粗海盐研磨 ｜ 双层滤纸澄净过滤', top: '冰凉丝滑的哈密瓜果汁与热带百香果香', mid: '圆润饱满的荔枝白桃甜感，柔和零酸涩', fin: '馥郁果糖尾韵（0%酒精），越喝越清甜', tip: '14小时低温静置后双层滤纸澄净过滤，酒体像发光的浅琥珀，随冰块微融甜感更盛。' },
+      { id: 'p6', beanKey: 'floral', badge: '东方冷泡茶咖特调', cat: '茶底鸳鸯冷萃', title: '《晴窗白兰·日晒瑰夏》白牡丹冷泡鸳鸯冷萃', spec: '6°C 日晒瑰夏冷萃原液 × 8h 冷泡福鼎白牡丹茶汤（1:1 黄金调和 · 0糖0酒精）', top: '白牡丹清雅毫香与白玉兰花香自然叠合', mid: '瑰夏熟樱桃、杏桃果甜在白茶汤里舒展', fin: '山泉水般清冽甘甜，兼具果香与白茶仙气', tip: '不加一滴糖浆，纯靠日晒瑰夏与冷泡白茶的天然风味分子碰撞出清雅茶咖韵味。' },
+      { id: 'p7', beanKey: 'floral', badge: '花茶冷萃融合工艺', cat: '茶感冷萃 Cold Brew', title: '《晴窗白兰·日晒瑰夏》茉莉银针茶感冷萃', spec: '4°C 茉莉银针冷泡茶水直接冷萃浅烘瑰夏粉层 12 小时 ｜ 粉茶水比 1:13', top: '三窨茉莉花香扑鼻，紧接着佛手柑清香', mid: '清透绿茶汤感裹着清甜白桃与蜂蜜味', fin: '呼吸间全是茉莉与柑橘清香，清爽解腻', tip: '用冷泡茉莉茶汤代替纯水直接冷萃咖啡豆，茶香彻底长进了咖啡骨架里。' },
+      { id: 'p8', beanKey: 'berry', badge: '每秒一滴慢凝工艺', cat: '冰滴咖啡 Dutch Coffee', title: '《午后蒙太奇·戏剧莓果》8h 凝露冰滴', spec: '0°C 冰水每 2 秒 1 滴穿透粉层 ｜ 8小时慢滴 + 密封冷藏醒发12h（0%酒精）', top: '树莓果酱、大马士革玫瑰露高浓缩芬芳', mid: '丝绸般稠滑体感，酸甜明亮如红宝石果汁', fin: '草莓白巧克力般的华丽绵长鼻腔余韵', tip: '耗时8小时一滴一滴凝出的精华，配手凿圆冰球小口慢抿，风味浓度堪称黑咖天花板。' }
+    ];
+
+    // ==================== 4. 一豆三喝 All-in-One Set 四大主题套组 ====================
+    const SET_DRINKS = {
+      melon: {
+        badge: '来杯式招牌一豆三喝 Set', cat: '∴ All-in-One Set · 三杯全套',
+        title: '《夏日晚风·网纹蜜瓜》一豆三喝全套风味体验',
+        c1Title: '① 原香起调 · 60°C 极低温锁甜蜜瓜手冲', c1Flavor: '零苦涩纯血网纹蜜瓜爆汁清甜，中段白桃与接骨木花蜜香。', c1Spec: '60°C 低温慢萃 ｜ 粉水比 1:14',
+        c2Title: '② 乳香承转 · 蜜瓜牛奶糖冰博克拿铁', c2Flavor: '厌氧蜜瓜豆撞上提纯冰博克鲜乳，天然幻化出北海道蜜瓜奶糖丝滑感。', c2Spec: '双份浅烘精萃浓缩 / 无水提纯冰博克牛乳',
+        c3Title: '③ 斜杠特调 · 青提茉莉气泡冷萃', c3Flavor: '蜜瓜冷萃叠搭手捣阳光玫瑰青提与白柚汁，微气泡托起双倍瓜果茶韵。', c3Spec: '蜜瓜冷萃 / 阳光玫瑰青提 / 茉莉绿茶 / 白柚汁 / 气泡水',
+        order: '先趁温热喝①号60°C手冲感受纯净蜜瓜爆汁；再喝②号冰博克拿铁体验天然蜜瓜奶糖魔法；最后用③号青提气泡冷萃清爽收尾！',
+        tip: '一套三杯把《网纹蜜瓜》从低温纯萃、冰乳融合到鲜果气泡的潜力彻底解锁。'
+      },
+      floral: {
+        badge: '来杯式招牌一豆三喝 Set', cat: '∴ All-in-One Set · 三杯全套',
+        title: '《晴窗白兰·日晒瑰夏》一豆三喝全套风味体验',
+        c1Title: '① 原香起调 · 90°C 日式急冷瑰夏冰手冲', c1Flavor: '热萃直落老冰瞬间锁住白玉兰、佛手柑与红樱桃高香，如冰镇蜜桃乌龙。', c1Spec: '90°C 热萃急冷 ｜ 粉水冰比 1:10:5',
+        c2Title: '② 乳香承转 · 桂花龙井冰博克/燕麦拿铁', c2Flavor: '瑰夏花果浓缩融合明前龙井与金桂香，化身清逸东方花茶奶咖。', c2Spec: '瑰夏浓缩 / 钱塘龙井茶底 / 冰博克牛乳 / 金桂露',
+        c3Title: '③ 斜杠特调 · 晴窗白兰荔枝白柚冷萃', c3Flavor: '江南白玉兰冷香撞上饱满鲜荔枝与日本白柚汁，仙气飘飘。', c3Spec: '日晒瑰夏冷萃 / 白玉兰露 / 鲜荔枝肉 / 日本白柚汁 / 椴树蜜',
+        order: '先品①号急冷冰手冲捕捉瑰夏佛手柑原香；再喝②号桂花龙井拿铁感受茶奶温柔；压轴用③号白兰荔枝特调绽放花果高潮。',
+        tip: '从纯净庄园瑰夏一路喝到江南茶咖与鲜果特调，像看了一场阳光明媚的午后三幕剧。'
+      },
+      berry: {
+        badge: '来杯式招牌一豆三喝 Set', cat: '∴ All-in-One Set · 三杯全套',
+        title: '《午后蒙太奇·戏剧莓果》一豆三喝全套风味体验',
+        c1Title: '① 原香起调 · 92°C 双重厌氧莓果花果手冲', c1Flavor: '发酵熟草莓与白花开场，中段迸发肯尼亚血橙明亮酸甜，红茶收尾。', c1Spec: '92°C V60 高甜闷蒸 ｜ 粉水比 1:15.5',
+        c2Title: '② 乳香承转 · 草莓优格感丝滑燕麦拿铁', c2Flavor: '厌氧酵素莓果香穿透丝滑燕麦奶，化作酸甜草莓优格与太妃糖顺滑感。', c2Spec: '戏剧莓果浓缩 / 咖啡师级酶解燕麦奶',
+        c3Title: '③ 斜杠特调 · 绯色日落红西柚洛神冰咖', c3Flavor: '鲜剥红西柚果粒与洛神玫瑰交织，酸甜惊艳专治一切日常小抓马。', c3Spec: '厌氧莓果冷萃 / 鲜红西柚果粒 / 洛神花萃 / 接骨木花蜜',
+        order: '先抿①号手冲捕捉奇妙莓果柑橘转折；再喝②号草莓优格感拿铁柔化味蕾；最后大口喝③号红西柚特调把烦恼一扫而空！',
+        tip: '生活越是不按剧本出牌，这套戏剧张力拉满的莓果三连喝就越对味。'
+      },
+      nutty: {
+        badge: '来杯式招牌一豆三喝 Set', cat: '∴ All-in-One Set · 三杯全套(0果酸)',
+        title: '《旧书店壁炉·琥珀榛果》一豆三喝全套风味体验',
+        c1Title: '① 原香起调 · 88°C 法兰绒烤榛子可可手冲', c1Flavor: '零果酸！满口温暖烘烤榛子、焦糖布丁与70%黑巧甘甜，温和顺口。', c1Spec: '88°C 法兰绒醇厚萃 ｜ 粉水比 1:14',
+        c2Title: '② 乳香承转 · 双份精萃丝绒馥芮白 Flat White', c2Flavor: '截取最甜前段 Ristretto 融合58°C薄奶泡，液体榛果巧克力般治愈。', c2Spec: '双份 Ristretto 精萃 / 58°C 丝绒鲜牛乳',
+        c3Title: '③ 斜杠特调 · 鲜青椰油脂冰咖 / 海盐曲奇特调', c3Flavor: '丰厚金棕油脂撞上清甜鲜青椰水与脆曲奇碎，清爽与坚果脂香兼得。', c3Spec: '琥珀榛果双份浓缩油脂 / 泰国鲜青椰水 / 黄油脆曲奇碎',
+        order: '先喝①号88°C温暖黑咖定神暖胃；再趁热抿②号丝绒馥芮白享受坚果奶香包裹；最后用③号冰爽鲜青椰特调唤醒轻盈活力！',
+        tip: '专为偏爱温暖坚果巧克力调、一点酸都不想喝的朋友定制的王牌三部曲。'
+      }
+    };
+
+    // ==================== 5. 四象限甜点与烘焙搭子库（大众经典 vs 小众私藏 × 中西式） ====================
+    const PASTRY_DB = {
+      popular: {
+        west: [
+          { name: '美式经典红丝绒乳酪夹心蛋糕', tag: '丝绒绵密 · 微酸奶油芝士霜', reason: '国民度满分的红丝绒切块！微酸顺滑乳酪霜平衡可可香，配果香冰咖或手冲都明艳讨喜。' },
+          { name: '北海道宇治抹茶生巧砖（4枚装）', tag: '冰凉即化 · 浓郁抹茶微苦回甘', reason: '裹满细密抹茶粉的冷藏生巧在舌尖如丝绸化开，茶香脂感稳稳接住咖啡香气。' },
+          { name: '泰国金枕榴莲动物奶油千层蛋糕', tag: '果肉厚实爆浆 · 20层薄班戟皮', reason: '榴莲控的快乐炸弹！甘甜厚实的金枕榴莲果肉配轻盈动物奶油，喝一口冷萃瞬间解腻升华。' },
+          { name: '圣塞巴斯蒂安原味半熟流心巴斯克', tag: '焦香外皮 · 内芯温润半熟流心', reason: '咖啡馆霸榜黄金搭档，浓郁焦糖乳酪流心与黑咖、奶咖、特调全都是零失误绝配。' },
+          { name: '0酒精纯咖浸润手指饼干提拉米苏', tag: '马斯卡彭云朵感 · 100%无酒精', reason: '仅用精品浓缩替代酒液浸润手指饼干，铺满马斯卡彭与法芙娜可可粉，一勺吞下云朵。' },
+          { name: '法式现烤27层蜂巢发酵黄油可颂', tag: 'Manner风灵魂搭子 · 酥脆掉渣', reason: '刚复烤出炉的黄油可颂外皮咔嚓掉渣、内里拉丝，蘸一口热馥芮白或拿铁就是顶配快乐！' },
+          { name: '美式现烤焦糖核桃热肉桂卷', tag: '温暖肉桂红糖香 · 奶油芝士淋酱', reason: '松软热面包卷裹满肉桂红糖与脆核桃仁，阴天或疲惫时配热咖治愈力直接拉满。' },
+          { name: '日式脆底海盐黄油卷（盐可颂）', tag: '黄油煎脆底 · 马尔顿海盐咸香', reason: '底部焦香薄脆、内里松软微咸，配清爽茶咖或果美式越嚼越香。' }
+        ],
+        cn: [
+          { name: '港式经典杨枝甘露芒果冰酪碗', tag: '大块甜芒 · 红西柚脆波波清爽', reason: '国民港式甜品化作吧台精致小碗！香甜芒果泥配西柚粒，搭冰咖或蜜瓜冷萃清爽满分。' },
+          { name: '现烤金沙咸蛋黄白莲蓉千层酥', tag: '层层酥皮掉渣 · 起沙咸蛋黄芯', reason: '咸香流油的起沙蛋黄裹着清甜莲蓉，一口浅烘手冲或茶咖刚好清口解腻。' },
+          { name: '顺德原只慢炖水牛奶双皮奶', tag: '醇厚双层奶皮 · 凝脂般嫩滑', reason: '水牛奶慢炖凝出的厚奶皮香气扑鼻，纯粹东方奶香温和托住每一款咖啡。' },
+          { name: '台式爆浆芋泥海苔肉松麻薯卷', tag: '咸香脆肉松 · 绵密芋泥拉丝麻薯', reason: '人见人爱的芋泥肉松麻薯三巨头！咸甜糯脆一口满足，早八或加班后瞬间回血。' },
+          { name: '港式茶餐厅现烤冰火小菠萝油', tag: '滚烫金黄酥皮 · 夹冰镇咸黄油片', reason: '滚烫甜酥皮夹着半融冰咸黄油，冰火交织配一杯热奶咖或美式就是神仙下午茶！' },
+          { name: '手揉冰皮大块吕宋芒果大福', tag: '冰凉软糯糯米皮 · 甜芒大果肉', reason: '软乎乎的糯米冰皮裹着大块熟透甜芒与轻奶油，糯叽叽爱好者必点的开心果。' },
+          { name: '手作石磨黑芝麻糊撞鲜奶冻', tag: '现磨浓醇芝麻香 · 嫩滑鲜奶布丁', reason: '炒香黑芝麻的谷物坚果香撞上冰凉鲜奶冻，与拿铁、馥芮白搭出绝妙东方坚果韵。' },
+          { name: '江南传统桂花蜜冰镇细沙绿豆糕', tag: '脱皮绿豆即化 · 清雅金桂甜香', reason: '入口即化的清凉绿豆沙透着淡淡桂花香，完全不抢精品手冲与冷萃的花果细节。' }
+        ]
+      },
+      niche: {
+        west: [
+          { name: '北海道玫珑蜜瓜马斯卡彭水果小塔', tag: '蜜瓜球爆汁 · 杏仁挞底酥松', reason: '熟透网纹蜜瓜球铺在轻盈马斯卡彭乳酪挞上，与60°C低温蜜瓜手冲形成双倍瓜果共鸣。' },
+          { name: '西西里开心果覆盆子达克瓦兹', tag: '珍珠糖轻脆壳 · 坚果云朵松软芯', reason: '空气感蛋白饼壳夹着西西里开心果奶油与酸甜覆盆子芯，把咖啡层次衬得极为立体。' },
+          { name: '大溪地香草籽焦糖脆壳烤布蕾', tag: '银勺敲碎脆壳解压 · 内里冷滑绵密', reason: '拿小银勺“咔嚓”敲碎焦糖玻璃壳最解压；温润蛋奶香后啜一口黑咖，果香瞬间点亮。' },
+          { name: '宇治抹茶日本白柚凝乳玛德琳', tag: '胖肚脐松软湿润 · 日本白柚清亮芯', reason: '微苦抹茶贝壳蛋糕藏着酸甜清冽的日本白柚凝乳芯，精准呼应茶咖与柑橘调手冲。' },
+          { name: '佛手柑冷萃伯爵茶22层千层蛋糕', tag: '蝉翼薄蛋皮 · 佛手柑茶奶丝滑', reason: '22层极薄饼皮抹匀冷萃伯爵红茶奶油，佛手柑清香与日晒瑰夏无缝衔接。' },
+          { name: '焦糖鲜无花果马尔顿海盐热司康', tag: '外酥内松麦香 · 配英式凝脂奶油', reason: '趁热掰开司康抹上冰凉凝脂奶油与鲜无花果肉，配一豆三喝套组最有画廊松弛感。' }
+        ],
+        cn: [
+          { name: '白玉兰金桂清甜米乳冰酪（0酒精）', tag: '丝滑微颤凝脂 · 江南白兰冷花香', reason: '有机甜米乳与白玉兰露、鲜金桂慢凝而成的0酒精冰酪，与瑰夏和茶咖宛如天作之合。' },
+          { name: '茉莉银针冷萃绿豆冰糕配蜜瓜冻', tag: '三遍细筛沙糯 · 夹心茶冻清透', reason: '冷萃茉莉银针制成的清透茶冻嵌在细沙绿豆糕中央，把咖啡尾韵的茶感放大到极致。' },
+          { name: '潮式手擀千层酥皮荔浦芋泥水麻薯饼', tag: '螺旋千层酥皮 · 水麻薯温润拉丝', reason: '手擀螺旋酥皮包裹荔浦芋泥与软滑水麻薯，温润雅致的东方酥点稳稳托住整套咖啡。' },
+          { name: '明前西湖龙井茶冻配江南桂花定胜糕', tag: '松软热粳米香 · 清冽龙井茶冻', reason: '热气松软的定胜糕自带“万事顺遂”好彩头，旁配微苦清冽龙井冻，一热一凉趣味十足。' },
+          { name: '十五年新会陈皮红豆沙核桃雪媚娘', tag: '薄透冰皮软糯 · 老陈皮柑橘回甘', reason: '十五年陈皮慢熬红豆沙带着高级柑橘甘香，咬破薄软冰皮瞬间与柑橘调咖啡隔空击掌。' },
+          { name: '凤凰单丛茶冻配顺德脆皮鲜奶卷', tag: '咔嚓金黄薄脆壳 · 蜜兰香茶冻解腻', reason: '外脆里嫩的温热鲜奶卷搭配蜜兰香单丛茶冻，奶香与高山茶韵交织，清爽不腻。' }
+        ]
+      }
+    };
+
+    // ==================== 6. 西洋乐 × 中国现代流行双版曲库 ====================
+    const WESTERN_TRACKS = [
+      { title: '《阿拉伯风格曲第一首 (Première Arabesque)》', artist: '克洛德·德彪西 (Debussy)', genre: '印象派钢琴 · 水光涟漪', action: '看着杯壁水珠滑落到原木杯垫上，顺着清澈流动的琶音深呼吸三次。' },
+      { title: '《G大调第18号小提琴奏鸣曲，K. 301》', artist: '莫扎特 (Mozart) / 帕尔曼演绎', genre: '古典室内乐 · 明亮轻盈', action: '趁琴声轻快跳跃时用小银勺轻碰盘沿，对着窗外阳光晃一晃手里的咖啡。' },
+      { title: '《帕格尼尼主题狂想曲：第18变奏》', artist: '拉赫玛尼诺夫 (Rachmaninoff)', genre: '浪漫派钢琴弦乐 · 温暖拥抱', action: '当温暖弦乐漫上来时把手机扣在桌面，双手捧住温热杯壁发呆四十秒。' },
+      { title: '《G大调第一无伴奏大提琴组曲：前奏曲》', artist: '巴赫 (J.S. Bach) / 马友友演绎', genre: '巴洛克大提琴 · 笃定秩序', action: '顺着大提琴沉稳如呼吸的音浪慢条斯理品尝茶点，把节奏一拍拍找回来。' },
+      { title: '《降E大调夜曲，Op. 9 No. 2》', artist: '肖邦 (Chopin)', genre: '浪漫主义夜曲 · 松弛微光', action: '把肩膀沉进靠背椅里，闭眼先闻一闻杯口香气，允许自己今天慢半拍。' },
+      { title: '《裸体歌舞第一号 (Gymnopédie No. 1)》', artist: '埃里克·萨蒂 (Erik Satie)', genre: '法式极简钢琴 · 悬浮留白', action: '在慢悠悠的和弦留白间咬一口甜点，把今天的小插曲当成冷幽默一笑而过。' },
+      { title: '《The Girl from Ipanema》原声爵士版', artist: 'Stan Getz & João Gilberto', genre: 'Bossa Nova · 慵懒海风', action: '脚尖跟着松弛切分音轻轻点地，晃动杯中冰块听清脆的撞击回响。' }
+    ];
+
+    const CPOP_TRACKS = [
+      { title: '《小美满》', artist: '周深', genre: '治愈系现代流行 · 日常小确幸', action: '就像歌里唱的“没什么大不了”，趁温暖人声响起挖一勺甜点哄好自己。' },
+      { title: '《告白气球》或《晴天》午后版', artist: '周杰伦', genre: '华语现代流行 · 明媚微风甜感', action: '前奏吉他一响，先抿一口绵云奶沫或果香冰咖，嘴角会不自觉上扬。' },
+      { title: '《无与伦比的美丽》', artist: '苏打绿 / 吴青峰', genre: '独立流行 · 晴空草原呼吸感', action: '副歌唱出“当你需要个夏天”的瞬间大口喝下冰透特调，闷热阴霾一扫而空！' },
+      { title: '《慢慢喜欢你》', artist: '莫文蔚', genre: '温柔慢调抒情 · 原木阳光质感', action: '托着腮帮子听细腻木吉他伴奏，慢悠悠地把咖啡和双份茶点细细品完。' },
+      { title: '《绿光》或《遇见》', artist: '孙燕姿', genre: '经典现代流行 · 清亮晴朗力量', action: '趁清澈嗓音响起时望一眼窗外移动的云朵，感觉接下来的半天充满好兆头。' },
+      { title: '《平凡的一天》', artist: '毛不易', genre: '温暖叙事流行 · 松弛生活切片', action: '双手捧着温热拿铁或馥芮白喝一口，发现普通琐碎的一天其实也挺可爱。' },
+      { title: '《好久不见》或《让我留在你身边》', artist: '陈奕迅', genre: '低音叙事流行 · 吧台故事感', action: '在醇厚如大提琴般的人声里放缓呼吸，咬一口酥软可颂把紧绷肩膀松下来。' },
+      { title: '《如愿》或《人间》', artist: '王菲', genre: '空灵现代流行 · 穿云清风', action: '在空灵通透的尾音里尝一口带龙井或白兰花香的咖啡，整个人清透舒展。' },
+      { title: '《你要跳舞吗》', artist: '新裤子乐队', genre: '独立摇滚流行 · 荒诞快乐解药', action: '专治早八犯困与开会尴尬！跟着复古节奏轻轻晃晃脑袋，烦恼统统摇散。' },
+      { title: '《就是爱你》', artist: '陶喆', genre: '华语R&B流行 · 阳光丝滑律动', action: '顺着轻快丝滑的R&B律动喝一口爆汁果咖，连手指敲桌面的节奏都轻盈起来。' }
+    ];
+
+    // ==================== 7. 微距双色心情色卡库 ====================
+    const PALETTES = [
+      { h1: '#9ED6B8', h2: '#F6CFA7', name: '一刀切开网纹蜜瓜的清透翡翠绿 × 下午四点晒暖的焦糖杏白', temp: '🌡️ 24°C 微暖果香', tex: '✨ 凝露果冻半透明肌理', sweet: '🍈 清甜度 88%' },
+      { h1: '#A8C69F', h2: '#F4EFE6', name: '明前龙井滑入冰博克牛乳的嫩芽青 × 秋日枝头摇晃的金桂米白', temp: '🌡️ 18°C 清润醒神', tex: '✨ 丝绸冰乳挂杯质感', sweet: '🍃 清雅度 90%' },
+      { h1: '#7FB7BE', h2: '#F2F7F5', name: '撬开鲜青椰壳瞬间的海风薄荷蓝 × 手凿老冰折射的碎钻日光白', temp: '🌡️ 8°C 冰透畅快', tex: '✨ 细密气泡清冽肌理', sweet: '🥥 沁爽度 95%' },
+      { h1: '#C8A98E', h2: '#F5EBE0', name: '旧书店壁炉边的烤榛子琥珀棕 × 58°C天鹅绒奶泡的羊绒米白', temp: '🌡️ 58°C 绒毯暖意', tex: '✨ 羊绒毛衣柔软包裹感', sweet: '🪵 醇厚度 92%' },
+      { h1: '#E29587', h2: '#FDE8DF', name: '南非红宝石西柚破壁爆汁的珊瑚绯橘 × 晚霞落在吧台的淡杏粉', temp: '🌡️ 15°C 明亮果酸', tex: '✨ 琥珀琉璃通透光泽', sweet: '🍊 活力度 89%' },
+      { h1: '#8FB8CA', h2: '#EDF4F2', name: '白玉兰花瓣掠过晴窗的宋瓷淡天青 × 茉莉银针舒展的月光白', temp: '🌡️ 21°C 穿堂清风', tex: '✨ 轻盈雪纺半透薄纱', sweet: '🌼 仙气值 91%' }
+    ];
+
+    // ==================== 8. 前置控件点击切换函数 ====================
+    function toggleMenuDrawer() {
+      const drawer = document.getElementById('menuDrawer');
+      const txt = document.getElementById('menuToggleText');
+      const hidden = drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden');
+      if (txt) txt.textContent = hidden ? '收起灵感菜单 ▲' : 'BARISTA MENU · 灵感菜单';
+    }
+
+    function selectDrinkMode(mode) {
+      selectedDrinkMode = mode;
+      ['signature', 'pourover', 'set'].forEach(k => {
+        const btn = document.getElementById(`modeBtn_${k}`);
+        const tick = document.getElementById(`modeTick_${k}`);
+        if (k === mode) {
+          btn.className = 'text-left rounded-2xl p-4 border-2 transition-all cursor-pointer border-jade bg-jade-light/50 shadow-sm';
+          tick.className = 'w-5 h-5 rounded-full bg-jade text-white flex items-center justify-center text-xs font-bold';
+        } else {
+          btn.className = 'text-left rounded-2xl p-4 border-2 transition-all cursor-pointer border-oat-200 bg-oat-50/70 hover:border-jade/50';
+          tick.className = 'w-5 h-5 rounded-full border border-oat-300 text-transparent flex items-center justify-center text-xs font-bold';
+        }
+      });
+      if (!isBrewing) {
+        document.getElementById('brewBtnText').textContent =
+          mode === 'set' ? '开始调配「一豆三喝」全套处方' :
+          mode === 'pourover' ? '开始萃取精品手冲 / 冷萃' : '开始吧台灵感特调';
+      }
+      updateSummaryBadge();
+    }
+
+    function selectPastryTier(tier) {
+      selectedPastryTier = tier;
+      document.querySelectorAll('.tier-btn').forEach(btn => {
+        const active = btn.getAttribute('data-tier') === tier;
+        btn.className = active
+          ? 'tier-btn text-xs px-3.5 py-2 rounded-xl border transition-all cursor-pointer bg-jade text-white border-jade font-medium shadow-sm'
+          : 'tier-btn text-xs px-3.5 py-2 rounded-xl border transition-all cursor-pointer bg-oat-50 text-oat-800 border-oat-200 hover:border-jade/60';
+      });
+      updateSummaryBadge();
+    }
+
+    function selectFlavorPref(flavor) {
+      selectedFlavorPref = flavor;
+      document.querySelectorAll('.flavor-btn').forEach(btn => {
+        const active = btn.getAttribute('data-flavor') === flavor;
+        btn.className = active
+          ? 'flavor-btn text-xs px-3 py-1.5 rounded-full border transition-all cursor-pointer bg-oat-900 text-white border-oat-900 font-medium'
+          : 'flavor-btn text-xs px-3 py-1.5 rounded-full border transition-all cursor-pointer bg-oat-50 text-oat-800 border-oat-200 hover:border-jade/60';
+      });
+      updateSummaryBadge();
+    }
+
+    function updateSummaryBadge() {
+      const mMap = { signature: '灵感特调&爆款单杯', pourover: '精品手冲&纯享冷萃', set: '一豆三喝 Set' };
+      const tMap = { popular: '大众经典&人气烘焙', niche: '小众私藏雅点', both: '大众+小众双路线' };
+      const fMap = { auto: '', melon: ' · 瓜果爆汁', floral: ' · 清雅花茶', berry: ' · 明亮莓果', nutty: ' · 温暖坚果' };
+      document.getElementById('selectionSummaryBadge').textContent = `已选：${mMap[selectedDrinkMode]}${fMap[selectedFlavorPref]} · ${tMap[selectedPastryTier]}`;
+    }
+
+    // 输入框字数统计
+    const moodInputEl = document.getElementById('moodInput');
+    moodInputEl.addEventListener('input', () => {
+      document.getElementById('charCount').textContent = `${moodInputEl.value.length} / 350`;
+      if (moodInputEl.value.trim().length > 0) {
+        document.getElementById('validationMsg').classList.add('hidden');
+        document.getElementById('defaultHint').classList.remove('sm:hidden');
+      }
+    });
+
+    // ==================== 9. 极速本地灵犀调配引擎 ====================
+    function hashStr(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return Math.abs(h);
+    }
+
+    function generatePrescription(text, offset = 0) {
+      const clean = text.trim();
+      const snippet = clean.length > 24 ? clean.slice(0, 23) + '…' : clean;
+      const h = hashStr(clean);
+
+      const scenes = [
+        {
+          re: /早八|困|苦|中药|睁不开|早起|上班|打卡|通勤|提神|续命/i,
+          beans: ['floral', 'nutty', 'melon'],
+          sigs: ['s5', 's1', 's2', 's9', 's4'],
+          pours: ['p6', 'p5', 'p4', 'p7'],
+          pals: [1, 2, 5],
+          replies: [
+            `“${snippet}”简直说出了早八人的心声！谁说提神就得捏着鼻子喝苦中药水？吧台特意为你避开一切焦苦，用清甜丝滑的香气把瞌睡虫温柔哄走！`,
+            `收到“${snippet}”的求救信号！主理人立刻把苦涩拉黑，挑了最顺口清润的出品——第一口甜香漫上来时，困意就自动调成静音啦。`
+          ]
+        },
+        {
+          re: /汗|闷|热|跑|运动|渴|冰|爽|灌|夏|太阳|晒|燥/i,
+          beans: ['berry', 'melon', 'floral'],
+          sigs: ['s3', 's5', 's8', 's6', 's11'],
+          pours: ['p2', 'p5', 'p8', 'p6'],
+          pals: [2, 4, 0],
+          replies: [
+            `隔着吧台都感受到“${snippet}”那股急需降温的热浪了！这杯冰透特调刚撞满手凿老冰，大口灌下去从喉咙一路清凉到脚尖！`,
+            `“${snippet}”这种时刻温吞水可救不了场！主理人直接给你拉满冰镇鲜果与清冽冷萃的双重暴击，一口喝下瞬间通透！`
+          ]
+        },
+        {
+          re: /阴|雨|冷|窝|抱|温暖|绵密|秋|冬|委屈|难过|看书|沙发|毯/i,
+          beans: ['nutty', 'floral'],
+          sigs: ['s12', 's9', 's10', 's2'],
+          pours: ['p4', 'p1'],
+          pals: [3, 5, 1],
+          replies: [
+            `“${snippet}”的画面太适合点一盏暖黄吧台灯了。我选了油脂和乳香最绵密温暖的出品，双手捧着喝一口，就像被晒暖的羊绒毯稳稳抱了一下。`,
+            `听见“${snippet}”，就知道你此刻需要扎实又温柔的包裹感。这杯毫无尖锐酸度、满是坚果焦糖暖意的处方刚出炉，配着热乎茶点慢用吧。`
+          ]
+        },
+        {
+          re: /泡面|火腿|吃|饿|馋|甜|哄|忘|外卖|食堂|蛋糕|奶茶/i,
+          beans: ['melon', 'nutty', 'berry'],
+          sigs: ['s11', 's7', 's9', 's8'],
+          pours: ['p1', 'p5', 'p3'],
+          pals: [0, 3, 4],
+          replies: [
+            `噗，“${snippet}”这种舌尖上的小遗憾最不能将就啦！既然刚才少了一拍烟火快乐，吧台必须用果香与甜感最饱满的王牌出品替你双倍补回来！`,
+            `关于“${snippet}”，胃和心情总得一起哄好！看这抹自带果糖光泽的色卡，配着现做中西双茶点，每一口都是实打实的小确幸。`
+          ]
+        },
+        {
+          re: /点名|老师|高数|开会|老板|尴尬|社死|烦|崩|报错|无语|水逆/i,
+          beans: ['berry', 'melon', 'nutty'],
+          sigs: ['s6', 's3', 's10', 's11'],
+          pours: ['p3', 'p8', 'p1'],
+          pals: [4, 0, 5],
+          replies: [
+            `听到“${snippet}”这幕抓马小插曲，主理人都替你捏把汗又忍不住想笑！今天的水逆额度已扣完，快喝口层次惊艳的特调配甜点压压惊！`,
+            `“${snippet}”简直自带蒙太奇喜剧感！别往心里去，这杯果香明亮回甘超长的处方专门负责把小尴尬轻轻顶走。`
+          ]
+        }
+      ];
+
+      const matched = scenes.find(s => s.re.test(clean));
+
+      // 咖啡匹配
+      let coffee;
+      if (selectedDrinkMode === 'set') {
+        const bKey = selectedFlavorPref !== 'auto'
+          ? selectedFlavorPref
+          : (matched ? matched.beans[offset % matched.beans.length] : ['melon', 'floral', 'berry', 'nutty'][(h + offset) % 4]);
+        coffee = { isSet: true, beanKey: bKey, ...STORY_BEANS[bKey], ...SET_DRINKS[bKey] };
+      } else if (selectedDrinkMode === 'pourover') {
+        let pool = POUROVER_DRINKS;
+        if (selectedFlavorPref !== 'auto') pool = pool.filter(d => d.beanKey === selectedFlavorPref);
+        else if (matched) pool = matched.pours.map(id => POUROVER_DRINKS.find(d => d.id === id)).filter(Boolean);
+        const item = pool[(h + offset) % pool.length];
+        coffee = { isSet: false, specTitle: '✦ 精品萃取参数 · EXTRACTION PARAMETERS', ...STORY_BEANS[item.beanKey], ...item };
+      } else {
+        let pool = SIGNATURE_DRINKS;
+        if (selectedFlavorPref !== 'auto') pool = pool.filter(d => d.beanKey === selectedFlavorPref);
+        else if (matched) pool = matched.sigs.map(id => SIGNATURE_DRINKS.find(d => d.id === id)).filter(Boolean);
+        const item = pool[(h + offset) % pool.length];
+        coffee = { isSet: false, specTitle: '✦ 来杯式斜杠透明配料表 · SLASH INGREDIENTS', ...STORY_BEANS[item.beanKey], ...item };
+      }
+
+      // 色卡与接话
+      const pal = matched
+        ? PALETTES[matched.pals[(h + offset) % matched.pals.length]]
+        : PALETTES[(h + offset * 2) % PALETTES.length];
+
+      const reply = matched
+        ? matched.replies[(h + offset) % matched.replies.length]
+        : [
+            `推门听你聊起“${snippet}”，这件看似不按套路出牌的小事，落在吧台眼里却自带一种很妙的蒙太奇美感——恰好对应这抹「${pal.name.split('×')[0].trim()}」的光影，快趁最佳温度尝第一口吧！`,
+            `很少有客人拿“${snippet}”当点单暗号呢，但主理人最喜欢接住这种鲜活的日常切片！按你选好的喝法配齐了咖啡、中西茶点与双声道歌单，愿你今天接下来的每一步都轻快明媚。`
+          ][(h + offset) % 2];
+
+      return {
+        inputText: clean,
+        drinkMode: selectedDrinkMode,
+        pastryTierMode: selectedPastryTier,
+        palette: { ...pal, reply },
+        coffee,
+        pastries: {
+          popular: {
+            cn: PASTRY_DB.popular.cn[(h + offset * 3) % PASTRY_DB.popular.cn.length],
+            west: PASTRY_DB.popular.west[(h + 2 + offset * 5) % PASTRY_DB.popular.west.length]
+          },
+          niche: {
+            cn: PASTRY_DB.niche.cn[(h + 1 + offset * 3) % PASTRY_DB.niche.cn.length],
+            west: PASTRY_DB.niche.west[(h + 3 + offset * 5) % PASTRY_DB.niche.west.length]
+          }
+        },
+        music: {
+          west: WESTERN_TRACKS[(h + offset * 2) % WESTERN_TRACKS.length],
+          cpop: CPOP_TRACKS[(h + 1 + offset * 3) % CPOP_TRACKS.length]
+        }
+      };
+    }
+
+    // ==================== 10. 1.8秒三步仪式动画与渲染 ====================
+    const wait = (ms) => new Promise(r => setTimeout(r, ms));
+
+    async function runRitual() {
+      const sec = document.getElementById('ritualSection');
+      const card = document.getElementById('resultCard');
+      const badge = document.getElementById('ritualBadge');
+      document.getElementById('ritualStep2Text').textContent =
+        selectedDrinkMode === 'set' ? '✦ 正在编排「一豆三喝 Set」原香、奶咖与斜杠特调三联参数...' :
+        selectedDrinkMode === 'pourover' ? '✦ 正在校准当季故事豆水温、粉水比与中西茶点搭子...' :
+        '✦ 正在调取连锁精品爆款灵感、斜杠配料表与烘焙茶点...';
+
+      card.classList.add('hidden');
+      sec.classList.remove('hidden');
+
+      const steps = [
+        { el: document.getElementById('step1'), b: '微距捕捉心情色卡', n: '1' },
+        { el: document.getElementById('step2'), b: '核对故事豆与茶点', n: '2' },
+        { el: document.getElementById('step3'), b: '校准中西双声道', n: '3' }
+      ];
+      steps.forEach(s => {
+        s.el.classList.remove('active', 'done');
+        s.el.querySelector('.step-dot').textContent = s.n;
+      });
+
+      setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'center' }), 30);
+
+      for (let i = 0; i < steps.length; i++) {
+        badge.textContent = steps[i].b;
+        steps[i].el.classList.add('active');
+        await wait(580);
+        steps[i].el.classList.add('done');
+        steps[i].el.querySelector('.step-dot').textContent = '✓';
+      }
+      await wait(120);
+      sec.classList.add('hidden');
+    }
+
+    function triggerQuickNote(noteText) {
+      if (isBrewing) return;
+      moodInputEl.value = noteText;
+      document.getElementById('charCount').textContent = `${noteText.length} / 350`;
+      document.getElementById('validationMsg').classList.add('hidden');
+      startBrew(false);
+    }
+
+    async function startBrew(isRebrew = false) {
+      if (isBrewing) return;
+      const text = isRebrew && currentInputText ? currentInputText : moodInputEl.value.trim();
+      if (!text) {
+        document.getElementById('validationMsg').classList.remove('hidden');
+        document.getElementById('defaultHint').classList.add('sm:hidden');
+        moodInputEl.focus();
+        return;
+      }
+      document.getElementById('validationMsg').classList.add('hidden');
+
+      if (isRebrew) rebrewOffset += 1;
+      else if (text !== currentInputText) rebrewOffset = 0;
+      currentInputText = text;
+
+      isBrewing = true;
+      const brewBtn = document.getElementById('brewBtn');
+      brewBtn.disabled = true;
+      document.getElementById('brewBtnText').textContent = '吧台萃取调配中...';
+
+      try {
+        // Animate the existing brew ritual while asking the server for a fresh prescription.
+        const ritualPromise = runRitual();
+        let data;
+        try {
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 6000);
+          try {
+            const response = await fetch('/api/brew', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              signal: controller.signal,
+              body: JSON.stringify({
+                userText: text,
+                drinkMode: selectedDrinkMode,
+                flavorPref: selectedFlavorPref,
+                pastryTierMode: selectedPastryTier,
+                isRebrew
+              })
+            });
+            if (!response.ok) throw new Error(`Brew API HTTP ${response.status}`);
+            const generated = await response.json();
+            if (!generated?.palette || !generated?.coffee || !generated?.pastries || !generated?.music) {
+              throw new Error('Brew API returned an incomplete prescription');
+            }
+            data = {
+              ...generated,
+              inputText: text,
+              drinkMode: selectedDrinkMode,
+              pastryTierMode: selectedPastryTier
+            };
+          } finally {
+            clearTimeout(timeoutId);
+          }
+        } catch (err) {
+          console.warn('Cloud brew unavailable; using local prescription.', err);
+          data = generatePrescription(text, rebrewOffset);
+        }
+        await ritualPromise;
+        renderCard(data);
+      } finally {
+        isBrewing = false;
+        brewBtn.disabled = false;
+        selectDrinkMode(selectedDrinkMode);
+      }
+    }
+
+    function renderPastryPair(pastriesObj, tierKey) {
+      const pair = pastriesObj[tierKey];
+      const isPop = tierKey === 'popular';
+      const cls = isPop
+        ? 'text-[11px] px-2 py-0.5 rounded-full font-semibold bg-rose-100 text-rose-900'
+        : 'text-[11px] px-2 py-0.5 rounded-full font-semibold bg-emerald-100 text-emerald-900';
+      const label = isPop ? '🔥 大众经典' : '🌿 小众私藏';
+
+      const cnB = document.getElementById('cnTierBadge');
+      cnB.className = cls; cnB.textContent = label;
+      document.getElementById('cnPastryName').textContent = pair.cn.name;
+      document.getElementById('cnPastryTexture').textContent = pair.cn.tag;
+      document.getElementById('cnPastryReason').textContent = pair.cn.reason;
+
+      const wB = document.getElementById('westTierBadge');
+      wB.className = cls; wB.textContent = label;
+      document.getElementById('westPastryName').textContent = pair.west.name;
+      document.getElementById('westPastryTexture').textContent = pair.west.tag;
+      document.getElementById('westPastryReason').textContent = pair.west.reason;
+    }
+
+    function renderCard(data) {
+      currentPrescription = data;
+      const { h1, h2, name, temp, tex, sweet, reply } = data.palette;
+
+      document.getElementById('ambientBg1').style.background = `radial-gradient(circle, ${h1} 0%, transparent 70%)`;
+      document.getElementById('ambientBg2').style.background = `radial-gradient(circle, ${h2} 0%, transparent 70%)`;
+      document.getElementById('cardTopBanner').style.background = `linear-gradient(135deg, ${h1} 0%, ${h2} 100%)`;
+
+      document.getElementById('hexDot1').style.backgroundColor = h1;
+      document.getElementById('hexText1').textContent = h1;
+      document.getElementById('hexDot2').style.backgroundColor = h2;
+      document.getElementById('hexText2').textContent = h2;
+
+      const c = data.coffee;
+      document.getElementById('cardHeaderModeBadge').textContent =
+        c.isSet ? '∴ All-in-One Set · 一豆三喝处方单' :
+        data.drinkMode === 'pourover' ? 'Artisan Brew · 精品手冲/冷萃处方单' : 'Signature · 灵感特调处方单';
+
+      document.getElementById('paletteName').textContent = name;
+      document.getElementById('userStoryEcho').textContent = `“${data.inputText}”`;
+      document.getElementById('tagTemp').textContent = temp;
+      document.getElementById('tagTexture').textContent = tex;
+      document.getElementById('tagSweet').textContent = sweet;
+      document.getElementById('baristaReply').textContent = reply;
+
+      document.getElementById('inspirationBadge').textContent = c.badge;
+      document.getElementById('brewCategoryBadge').textContent = c.cat;
+      document.getElementById('beanThemeTitle').textContent = c.themeTitle;
+      document.getElementById('coffeeDrinkTitle').textContent = c.title;
+      document.getElementById('beanOriginInfo').textContent = c.origin;
+      document.getElementById('beanVarietyInfo').textContent = c.variety;
+      document.getElementById('beanProcessInfo').textContent = c.process;
+      document.getElementById('baristaBrewTip').textContent = c.tip;
+
+      if (c.isSet) {
+        document.getElementById('singleDrinkView').classList.add('hidden');
+        document.getElementById('setThreeDrinksView').classList.remove('hidden');
+        document.getElementById('setCup1Title').textContent = c.c1Title;
+        document.getElementById('setCup1Flavor').textContent = c.c1Flavor;
+        document.getElementById('setCup1Spec').textContent = c.c1Spec;
+        document.getElementById('setCup2Title').textContent = c.c2Title;
+        document.getElementById('setCup2Flavor').textContent = c.c2Flavor;
+        document.getElementById('setCup2Spec').textContent = c.c2Spec;
+        document.getElementById('setCup3Title').textContent = c.c3Title;
+        document.getElementById('setCup3Flavor').textContent = c.c3Flavor;
+        document.getElementById('setCup3Spec').textContent = c.c3Spec;
+        document.getElementById('setOrderAdvice').textContent = c.order;
+        document.getElementById('rebrewBtnText').textContent = '换套故事豆再调一套';
+      } else {
+        document.getElementById('setThreeDrinksView').classList.add('hidden');
+        document.getElementById('singleDrinkView').classList.remove('hidden');
+        document.getElementById('specLabelTitle').textContent = c.specTitle;
+        document.getElementById('slashSpecContent').textContent = c.spec;
+        document.getElementById('noteTop').textContent = c.top;
+        document.getElementById('noteMid').textContent = c.mid;
+        document.getElementById('noteFinish').textContent = c.fin;
+        document.getElementById('rebrewBtnText').textContent = '换个思路再调一杯';
+      }
+
+      const switcher = document.getElementById('dualTierSwitcher');
+      if (data.pastryTierMode === 'both') {
+        switcher.classList.remove('hidden');
+        switcher.classList.add('inline-flex');
+        switchActiveCardTier('popular');
+      } else {
+        switcher.classList.add('hidden');
+        switcher.classList.remove('inline-flex');
+        activeCardTier = data.pastryTierMode;
+        renderPastryPair(data.pastries, activeCardTier);
+      }
+
+      document.getElementById('westMusicTitle').textContent = data.music.west.title;
+      document.getElementById('westMusicArtist').textContent = data.music.west.artist;
+      document.getElementById('westMusicGenre').textContent = data.music.west.genre;
+      document.getElementById('westMusicAction').textContent = data.music.west.action;
+
+      document.getElementById('cpopMusicTitle').textContent = data.music.cpop.title;
+      document.getElementById('cpopMusicArtist').textContent = data.music.cpop.artist;
+      document.getElementById('cpopMusicGenre').textContent = data.music.cpop.genre;
+      document.getElementById('cpopMusicAction').textContent = data.music.cpop.action;
+
+      document.getElementById('savedToast').classList.add('opacity-0');
+      const card = document.getElementById('resultCard');
+      card.classList.remove('hidden', 'animate-reveal');
+      void card.offsetWidth;
+      card.classList.add('animate-reveal');
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // 卡片内部切换控制
+    function switchActiveCardTier(tier) {
+      activeCardTier = tier;
+      document.getElementById('cardTierBtn_popular').className = tier === 'popular'
+        ? 'text-xs px-2.5 py-1 rounded-lg font-semibold cursor-pointer bg-jade text-white'
+        : 'text-xs px-2.5 py-1 rounded-lg font-medium cursor-pointer text-jade-dark';
+      document.getElementById('cardTierBtn_niche').className = tier === 'niche'
+        ? 'text-xs px-2.5 py-1 rounded-lg font-semibold cursor-pointer bg-jade text-white'
+        : 'text-xs px-2.5 py-1 rounded-lg font-medium cursor-pointer text-jade-dark';
+      if (currentPrescription) renderPastryPair(currentPrescription.pastries, tier);
+    }
+
+    function switchPastryView(v) {
+      const cn = document.getElementById('pastryCardCN');
+      const west = document.getElementById('pastryCardWest');
+      const grid = document.getElementById('pastryGrid');
+      ['both', 'cn', 'west'].forEach(k => {
+        document.getElementById(`pastryBtn_${k}`).className = k === v
+          ? 'text-xs px-2.5 py-1 rounded-lg font-medium cursor-pointer bg-white text-oat-900 shadow-sm'
+          : 'text-xs px-2.5 py-1 rounded-lg font-medium cursor-pointer text-oat-800/70';
+      });
+      grid.className = v === 'both' ? 'grid grid-cols-1 md:grid-cols-2 gap-4' : 'grid grid-cols-1 gap-4';
+      cn.classList.toggle('hidden', v === 'west');
+      west.classList.toggle('hidden', v === 'cn');
+    }
+
+    function switchMusicView(v) {
+      const west = document.getElementById('musicCardWest');
+      const cpop = document.getElementById('musicCardCpop');
+      const grid = document.getElementById('musicGrid');
+      ['both', 'west', 'cpop'].forEach(k => {
+        document.getElementById(`musicBtn_${k}`).className = k === v
+          ? 'text-xs px-2.5 py-1 rounded-lg font-medium cursor-pointer bg-white text-oat-900 shadow-sm'
+          : 'text-xs px-2.5 py-1 rounded-lg font-medium cursor-pointer text-oat-800/70';
+      });
+      grid.className = v === 'both' ? 'grid grid-cols-1 md:grid-cols-2 gap-4' : 'grid grid-cols-1 gap-4';
+      west.classList.toggle('hidden', v === 'cpop');
+      cpop.classList.toggle('hidden', v === 'west');
+    }
+
+    // 复制微信分享卡片文案 & 存入吧台手账
+    function copyShareCardText() {
+      if (!currentPrescription) return;
+      const d = currentPrescription;
+      const c = d.coffee;
+      const tier = d.pastryTierMode === 'both' ? activeCardTier : d.pastryTierMode;
+      const p = d.pastries[tier];
+      const coffeeBlock = c.isSet
+        ? `☕ 一豆三喝套组：${c.title}\n   ├─ ${c.c1Title}\n   ├─ ${c.c2Title}\n   └─ ${c.c3Title}`
+        : `☕ 今日出品：${c.title}（${c.badge}）\n   └─ ${c.spec}`;
+
+      const text = [
+        `☀️【晴日吧台 · 今日情绪风味处方】`,
+        `💬 今日小事：“${d.inputText}”`,
+        `🎨 微距色卡：${d.palette.name}（${d.palette.temp} · ${d.palette.sweet}）`,
+        `————————————`,
+        coffeeBlock,
+        `🍵 中式茶点：${p.cn.name}（${p.cn.tag}）`,
+        `🥐 西式甜点/烘焙：${p.west.name}（${p.west.tag}）`,
+        `🎻 西洋配乐：${d.music.west.title} — ${d.music.west.artist}`,
+        `🎧 华语流行：${d.music.cpop.title} — ${d.music.cpop.artist}`,
+        `————————————`,
+        `✨ 主理人私语：${d.palette.reply}`
+      ].join('\n');
+
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const btnEl = document.getElementById('copyShareBtnText');
+      try {
+        document.execCommand('copy');
+        btnEl.textContent = '✓ 已复制，快去微信粘贴分享吧！';
+      } catch (_e) {
+        btnEl.textContent = '复制失败，请截图卡片分享～';
+      } finally {
+        document.body.removeChild(ta);
+        setTimeout(() => { btnEl.textContent = '一键复制今日特调文案（发微信）'; }, 2600);
+      }
+    }
+
+    function saveCurrentToJournal() {
+      if (!currentPrescription) return;
+      const dup = journalArchive.some(
+        x => x.coffee.title === currentPrescription.coffee.title && x.inputText === currentPrescription.inputText
+      );
+      if (!dup) {
+        journalArchive.unshift(JSON.parse(JSON.stringify(currentPrescription)));
+        renderJournal();
+      }
+      const toast = document.getElementById('savedToast');
+      toast.classList.remove('opacity-0');
+      setTimeout(() => toast.classList.add('opacity-0'), 2200);
+    }
+
+    function renderJournal() {
+      const sec = document.getElementById('journalSection');
+      const list = document.getElementById('journalList');
+      if (!journalArchive.length) { sec.classList.add('hidden'); return; }
+      sec.classList.remove('hidden');
+      document.getElementById('journalCount').textContent = `已收录 ${journalArchive.length} 张风味色卡 · 点击可回看`;
+      list.innerHTML = journalArchive.map((item, i) => `
+        <button type="button" onclick="restoreJournal(${i})"
+                class="text-left shrink-0 w-60 rounded-2xl bg-white/90 hover:bg-white border border-oat-200 p-3.5 shadow-sm hover:shadow-md transition-all cursor-pointer">
+          <div class="h-11 rounded-xl mb-2 flex items-end justify-between px-2.5 py-1"
+               style="background: linear-gradient(135deg, ${item.palette.h1} 0%, ${item.palette.h2} 100%);">
+            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-black/35 text-white">${item.palette.h1} × ${item.palette.h2}</span>
+          </div>
+          <div class="font-serif text-xs font-bold text-oat-900 truncate">${item.coffee.title}</div>
+          <div class="text-[11px] text-oat-800/60 truncate mt-0.5">“${item.inputText}”</div>
+        </button>
+      `).join('');
+    }
+
+    function restoreJournal(idx) {
+      const item = journalArchive[idx];
+      if (!item) return;
+      moodInputEl.value = item.inputText;
+      document.getElementById('charCount').textContent = `${item.inputText.length} / 350`;
+      currentInputText = item.inputText;
+      renderCard(item);
+    }
+  </script>
+</body>
+</html>
